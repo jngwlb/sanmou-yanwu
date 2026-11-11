@@ -25,6 +25,7 @@
   },
   "scripts": {
     "start": "vite",
+    "dev": "vite",
     "build": "node scripts/build.mjs",
     "preview": "vite preview",
     "test": "vitest run",

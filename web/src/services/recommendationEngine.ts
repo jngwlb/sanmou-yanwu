@@ -850,10 +850,10 @@ export function getAnalytics(
   const skills = a.skills.map((r) => toEntity(r, 'S')).sort(byStrength);
 
   const hero_usage: [string, number][] = [...a.heroes]
-    .sort((x, y) => y.total - x.total || x.name.localeCompare(y.name))
+    .sort((x, y) => y.total - x.total || x.name.localeCompare(y.name, 'zh-Hans-CN'))
     .map((r) => [r.name, r.total]);
   const skill_usage: [string, number][] = [...a.skills]
-    .sort((x, y) => y.total - x.total || x.name.localeCompare(y.name))
+    .sort((x, y) => y.total - x.total || x.name.localeCompare(y.name, 'zh-Hans-CN'))
     .map((r) => [r.name, r.total]);
 
   const bondByName = new Map(
