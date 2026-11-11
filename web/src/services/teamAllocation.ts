@@ -4,6 +4,7 @@ import {
   heroSkillId,
   scoreTeam,
   skillId,
+  teamFeatureIds,
   skillPairId,
   thsId,
   tspId,
@@ -91,6 +92,7 @@ interface Tables {
   tsp: number[][];
   sp: (hero: number, a: number, b: number) => number;
   base: (group: number[]) => number;
+  context: (group: number[], slots: number[]) => number;
 }
 
 function buildTables(heroes: string[], skills: string[], data: RecommendationData): Tables {
@@ -135,7 +137,28 @@ function buildTables(heroes: string[], skills: string[], data: RecommendationDat
     }
     return value;
   };
-  return { heroes, skills, pairOk, canCarry, carry, ths, tsp, sp, base };
+  const contextFamilies = new Set((['TS3', 'M'] as const).filter((family) => enabled.has(family)));
+  const contextCache = new Map<string, number>();
+  const context = (group: number[], slots: number[]) => {
+    if (contextFamilies.size === 0 || group.length !== TEAM_SIZE) return 0;
+    const key = `${group.join(',')}:${slots.join(',')}`;
+    let value = contextCache.get(key);
+    if (value === undefined) {
+      const assigned = group.map((hero, index) => ({
+        name: heroes[hero],
+        skills: [slots[2 * index], slots[2 * index + 1]]
+          .filter((skill) => skill >= 0)
+          .map((skill) => skills[skill]),
+      }));
+      value = 0;
+      for (const featureId of teamFeatureIds(assigned, catalog, true, contextFamilies)) {
+        if (featureId.startsWith('TS3|') || featureId.startsWith('M|')) value += weight(featureId);
+      }
+      contextCache.set(key, value);
+    }
+    return value;
+  };
+  return { heroes, skills, pairOk, canCarry, carry, ths, tsp, sp, base, context };
 }
 
 /** Skill part of one team's score. `slots[2 * i + k]` is hero `group[i]`'s skill `k`, or -1. */
@@ -161,6 +184,7 @@ function skillScore(tables: Tables, group: number[], slots: number[]): number {
     for (let i = 0; i < used.length; i++) {
       for (let j = i + 1; j < used.length; j++) score += tables.tsp[used[i]][used[j]];
     }
+    score += tables.context(group, slots);
   }
   return score;
 }

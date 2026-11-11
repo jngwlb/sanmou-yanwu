@@ -399,6 +399,21 @@ describe('recommendTwoSkills — joint pair selection with same-hero synergy', (
   });
 });
 
+describe('recommendation ranking precision', () => {
+  test('uses raw scores before evidence when display scores tie', () => {
+    const data = makeData({
+      weights: { 'H|A': 0.104, 'H|B': 0.096, 'S|a': 0.104, 'S|b': 0.096 },
+      support: { 'H|A': 1, 'H|B': 100, 'S|a': 1, 'S|b': 100 },
+    });
+
+    const sets = recommendHeroSet([['A'], ['B']], [], data);
+    expect(sets.analysis.map((option) => option.final_score)).toEqual([1, 1]);
+    expect(sets.recommended_set).toBe(0);
+    expect(recommendSingleHero(['A', 'B'], [], [], data, data.catalog).hero).toBe('A');
+    expect(recommendTwoSkills(['a', 'b'], [], [], data, 1).skills).toEqual(['a']);
+  });
+});
+
 describe('getAnalytics — unified relationship rankings', () => {
   test('exposes only the six enabled relationship families with explicit catalog labels', () => {
     const data = makeData({

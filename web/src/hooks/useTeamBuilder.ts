@@ -104,6 +104,8 @@ export function useTeamBuilder(heroes: string[], skills: string[]) {
   );
 
   useEffect(() => {
+    requestRef.current++;
+    setAllocating(false);
     if (state.poolKey === poolKey) return;
     if (state.mode === 'manual') {
       setState((current) => ({

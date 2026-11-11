@@ -163,6 +163,35 @@ describe('allocateTeams', () => {
   });
 });
 
+describe('high-order allocation scoring', () => {
+  test('TS3 and M avoid a stacked team when splitting scores better', () => {
+    const skills = ['a', 'b', 'c'];
+    for (const family of ['TS3', 'M'] as const) {
+      const weights = allCombos(HEROES, skills);
+      const data = makeData(weights);
+      data.model.enabled_families.push(family);
+      data.catalog.default_skill = Object.fromEntries(HEROES.map((hero) => [hero, `sig${hero}`]));
+      if (family === 'TS3') {
+        weights['TS3|a|b|c'] = -10;
+      } else {
+        weights['M|fire|benefits_from|enemy'] = -10;
+        data.catalog.mechanics = {
+          certainty_mode: 'all_reviewed',
+          mechanic_names: { fire: '火攻' },
+          skills: {
+            sigA: [{ relation: 'provides', mechanic: 'fire', subject: 'enemy' }],
+            b: [{ relation: 'benefits_from', mechanic: 'fire', subject: 'enemy' }],
+          },
+        };
+      }
+
+      const evaluation = evaluateLayout(allocateTeams(HEROES, skills, data), data);
+      expect(evaluation.teams.map((team) => team.score), family).toEqual([0, 0, 0]);
+      expect(evaluation.twoOfThree, family).toBe(0.5);
+    }
+  });
+});
+
 describe('fillTeams', () => {
   const skills = Array.from({ length: 18 }, (_, i) => `s${i}`);
 

@@ -477,9 +477,9 @@ export function recommendSkillSet(
 }
 
 function finaliseSetRecommendation(analysis: OptionAnalysis[]): SetRecommendation {
-  // Deterministic ranking: higher final_score wins; ties broken by evidence then index.
+  // Display rounding must never change the underlying model ranking.
   const ordered = [...analysis].sort((a, b) => {
-    if (b.final_score !== a.final_score) return b.final_score - a.final_score;
+    if (b.debug.rawScore !== a.debug.rawScore) return b.debug.rawScore - a.debug.rawScore;
     if (b.evidence.totalSupport !== a.evidence.totalSupport) {
       return b.evidence.totalSupport - a.evidence.totalSupport;
     }
@@ -524,6 +524,7 @@ export function recommendSingleHero(
     return { hero: null, analysis: [] };
   }
   const m = model(data);
+  const rawScores = new Map<string, number>();
 
   const candidates: HeroCandidate[] = unchosenHeroes.map((hero) => {
     const individual = weightOf(m, heroId(hero));
@@ -538,9 +539,11 @@ export function recommendSingleHero(
       .sort((x, y) => y - x)
       .slice(0, 2)
       .reduce((a, b) => a + b, 0);
+    const rawScore = individual + pair + skillHero;
+    rawScores.set(hero, rawScore);
     return {
       hero,
-      finalScore: displayScore(individual + pair + skillHero),
+      finalScore: displayScore(rawScore),
       details: {
         individualScore: displayScore(individual),
         pairScore: displayScore(pair),
@@ -551,7 +554,8 @@ export function recommendSingleHero(
   });
 
   candidates.sort((a, b) => {
-    if (b.finalScore !== a.finalScore) return b.finalScore - a.finalScore;
+    const rawDifference = (rawScores.get(b.hero) ?? 0) - (rawScores.get(a.hero) ?? 0);
+    if (rawDifference !== 0) return rawDifference;
     if (b.support !== a.support) return b.support - a.support;
     return a.hero.localeCompare(b.hero);
   });
@@ -610,14 +614,17 @@ export function recommendTwoSkills(
   const m = model(data);
   const skills = [...new Set(unchosenSkills)];
   if (skills.length < selectionCount) return empty;
+  const rawScores = new Map<string, number>();
 
   // Per-single-skill breakdown (retained for the details list / single ranking).
   const candidates: SkillCandidate[] = skills.map((skill) => {
     const individual = weightOf(m, skillId(skill));
     const { weight: skillHero } = bestHeroForSkill(skill, currentHeroes, m);
+    const rawScore = individual + Math.max(0, skillHero);
+    rawScores.set(skill, rawScore);
     return {
       skill,
-      finalScore: displayScore(individual + Math.max(0, skillHero)),
+      finalScore: displayScore(rawScore),
       details: {
         individualScore: displayScore(individual),
         skillHeroScore: displayScore(Math.max(0, skillHero)),
@@ -626,7 +633,8 @@ export function recommendTwoSkills(
     };
   });
   candidates.sort((a, b) => {
-    if (b.finalScore !== a.finalScore) return b.finalScore - a.finalScore;
+    const rawDifference = (rawScores.get(b.skill) ?? 0) - (rawScores.get(a.skill) ?? 0);
+    if (rawDifference !== 0) return rawDifference;
     if (b.support !== a.support) return b.support - a.support;
     return a.skill.localeCompare(b.skill);
   });
