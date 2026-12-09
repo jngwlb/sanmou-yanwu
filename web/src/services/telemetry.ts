@@ -1,4 +1,4 @@
-import { recommendationData } from '../data';
+import { CATALOG_VERSION } from '../data';
 import type { RoundTelemetryEvent, RoundTelemetryInput } from '../types/telemetry';
 import {
   getItemsPerSet,
@@ -15,11 +15,27 @@ import {
 
 const ENDPOINT = '/api/telemetry/rounds';
 const MAX_UPLOAD_BATCH = 8;
-const MODEL_VERSION = `${recommendationData.schema.version}:${recommendationData.battle_counts.corpus_version}:${recommendationData.model.scoring_version}`;
-const CATALOG_VERSION = recommendationData.catalog.catalog_version;
+const MODEL_VERSION_RE = /^[1-9]\d*:[0-9a-f]{16}$/;
 
 let flushInFlight: Promise<void> | null = null;
 let initialized = false;
+
+const PREFERENCE_MODEL_VERSION_RE = /^preference-v[1-9]\d*:[0-9a-f]{16}$/;
+
+const isValidPreference = (input: RoundTelemetryInput): boolean => {
+  const { preferenceModelVersion: version, preferenceProbabilities: probabilities } = input;
+  if (version == null && probabilities == null) return true;
+  return (
+    typeof version === 'string' &&
+    PREFERENCE_MODEL_VERSION_RE.test(version) &&
+    Array.isArray(probabilities) &&
+    probabilities.length === 3 &&
+    probabilities.every(
+      (probability) => Number.isFinite(probability) && probability >= 0 && probability <= 1
+    ) &&
+    Math.abs(probabilities.reduce((sum, probability) => sum + probability, 0) - 1) <= 1e-6
+  );
+};
 
 const isValidInput = (input: RoundTelemetryInput): boolean => {
   if (
@@ -42,30 +58,9 @@ const isValidInput = (input: RoundTelemetryInput): boolean => {
           ...input.poolBefore.skills,
           ...(input.poolBefore.skillsSupport || []),
       ];
-  const preferenceAbsent =
-    input.preferenceModelVersion == null &&
-    input.preferenceProbabilities == null;
-  const preferencePresent =
-    typeof input.preferenceModelVersion === 'string' &&
-    /^preference-v[1-9]\d*:[0-9a-f]{16}$/.test(
-      input.preferenceModelVersion
-    ) &&
-    Array.isArray(input.preferenceProbabilities) &&
-    input.preferenceProbabilities.length === 3 &&
-    input.preferenceProbabilities.every(
-      (probability) =>
-        Number.isFinite(probability) &&
-        probability >= 0 &&
-        probability <= 1
-    ) &&
-    Math.abs(
-      input.preferenceProbabilities.reduce(
-        (sum, probability) => sum + probability,
-        0
-      ) - 1
-    ) <= 1e-6;
 
   return (
+    MODEL_VERSION_RE.test(input.modelVersion) &&
     roundType === input.roundType &&
     input.offeredSets.length === 3 &&
     input.offeredSets.every(
@@ -73,15 +68,16 @@ const isValidInput = (input: RoundTelemetryInput): boolean => {
     ) &&
     new Set(offeredItems).size === offeredItems.length &&
     !offeredItems.some((item) => occupiedItems.includes(item)) &&
-    input.pairedScores.length === 3 &&
-    input.pairedScores.every(Number.isFinite) &&
+    input.scores.length === 3 &&
+    input.scores.every(Number.isFinite) &&
     Number.isInteger(input.recommendedIndex) &&
     input.recommendedIndex >= 0 &&
     input.recommendedIndex <= 2 &&
+    !input.scores.some((score) => score > input.scores[input.recommendedIndex] + 1e-9) &&
     Number.isInteger(input.chosenIndex) &&
     input.chosenIndex >= 0 &&
     input.chosenIndex <= 2 &&
-    (preferenceAbsent || preferencePresent)
+    isValidPreference(input)
   );
 };
 
@@ -97,7 +93,7 @@ export const createRoundTelemetryEvent = (
     round_number: input.roundNumber,
     round_type: input.roundType,
     schema_version: 1,
-    model_version: MODEL_VERSION,
+    model_version: input.modelVersion,
     catalog_version: CATALOG_VERSION,
     pool_before: {
       heroes: [...input.poolBefore.heroes],
@@ -110,7 +106,7 @@ export const createRoundTelemetryEvent = (
         : {}),
     },
     offered_sets: input.offeredSets.map((set) => [...set]),
-    paired_scores: [...input.pairedScores],
+    paired_scores: [...input.scores],
     recommended_index: input.recommendedIndex,
     chosen_index: input.chosenIndex,
     preference_model_version: input.preferenceModelVersion ?? null,
@@ -124,7 +120,6 @@ export const beginTelemetrySession = (): void => {
   try {
     startTelemetrySession();
   } catch {
-    // Best effort only: the first recorded round will retry session creation.
   }
 };
 
@@ -150,8 +145,6 @@ export const flushTelemetryQueue = async (
         try {
           result = (await response.json()) as { ok?: boolean };
         } catch {
-          // A local static dev server may answer this path with HTML. Retain the
-          // queue rather than treating that as a successful telemetry upload.
         }
 
         if (response.ok && result?.ok === true) {
@@ -159,14 +152,11 @@ export const flushTelemetryQueue = async (
           continue;
         }
         if ([400, 413, 422].includes(response.status)) {
-          // Validation failures are permanent for this schema. Drop only that
-          // poison batch, then allow later events to make progress.
           removeTelemetryEvents(batch.map((event) => event.event_id));
           continue;
         }
         return;
       } catch {
-        // Offline/network/D1 failures retain the queue for a later retry.
         return;
       }
     }
@@ -186,7 +176,6 @@ export const recordRoundTelemetry = (input: RoundTelemetryInput): void => {
     enqueueTelemetryEvent(event);
     void flushTelemetryQueue();
   } catch {
-    // Telemetry is deliberately unable to block a confirmed game choice.
   }
 };
 

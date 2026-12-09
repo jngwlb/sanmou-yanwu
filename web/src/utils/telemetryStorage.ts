@@ -8,8 +8,15 @@ export const TELEMETRY_QUEUE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 let memorySessionId: string | null = null;
 
-const canUseLocalStorage = (): boolean => typeof localStorage !== 'undefined';
-const canUseSessionStorage = (): boolean => typeof sessionStorage !== 'undefined';
+const canUse = (open: () => Storage): boolean => {
+  try {
+    return typeof open() !== 'undefined';
+  } catch {
+    return false;
+  }
+};
+const canUseLocalStorage = (): boolean => canUse(() => localStorage);
+const canUseSessionStorage = (): boolean => canUse(() => sessionStorage);
 
 const isStoredEvent = (value: unknown): value is RoundTelemetryEvent => {
   if (!value || typeof value !== 'object') return false;
@@ -40,8 +47,6 @@ export const loadTelemetryQueue = (): RoundTelemetryEvent[] => {
       try {
         localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
       } catch {
-        // The usable in-memory result is still safe to retry even if storage
-        // cleanup is unavailable.
       }
     }
     return queue;
@@ -55,8 +60,6 @@ const saveTelemetryQueue = (events: RoundTelemetryEvent[]): void => {
   try {
     localStorage.setItem(QUEUE_KEY, JSON.stringify(events.slice(-MAX_TELEMETRY_QUEUE_SIZE)));
   } catch {
-    // Storage may be disabled or full. Telemetry is best-effort and must not
-    // interfere with the game.
   }
 };
 
@@ -78,7 +81,6 @@ export const startTelemetrySession = (): string => {
     try {
       sessionStorage.setItem(SESSION_KEY, sessionId);
     } catch {
-      // The caller can still use this in-memory value for the current event.
     }
   }
   return sessionId;
@@ -94,7 +96,6 @@ export const getOrCreateTelemetrySession = (): string => {
         return stored;
       }
     } catch {
-      // Fall through to a fresh anonymous session.
     }
   }
   return startTelemetrySession();

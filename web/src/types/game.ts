@@ -1,13 +1,10 @@
-/**
- * Game-state, reducer-action, and context types.
- * Mirrors `context/GameContext` and `services/gameLogic`.
- */
 import type { Dispatch } from 'react';
-import type { HeroRanking, SkillCategory, SkillRanking } from './domain';
+import type { UnknownCards } from '../services/lineupProtocol';
+import type { TeamView } from '../services/lineupSearch';
+import type { PreferencePrediction } from './telemetryData';
 
 export type RoundType = 'hero' | 'skill';
 
-/** The three option-set input slots for a round. */
 export type SetName = 'set1' | 'set2' | 'set3';
 export type CurrentRoundInputs = Record<SetName, string[]>;
 
@@ -18,6 +15,16 @@ export interface RoundHistory {
   set_index: number;
 }
 
+export type StratagemStage = 7 | 9;
+export type StratagemKind = 'hero' | 'skill' | 'support';
+
+export interface StratagemRecord {
+  stage: StratagemStage;
+  kind: StratagemKind;
+  removed: string[];
+  added: string[];
+}
+
 export interface GameState {
   current_heroes: string[];
   current_skills: string[];
@@ -25,26 +32,18 @@ export interface GameState {
   support_skills: string[];
   round_number: number;
   round_history: RoundHistory[];
-  /** Absent until the player wins the qualification between rounds 6 and 7. */
   round7_interstitial_dismissed?: boolean;
-  /** Absent until the player wins the qualification between rounds 8 and 9. */
   round9_interstitial_dismissed?: boolean;
+  stratagems?: StratagemRecord[];
 }
 
-/** Per-hero / per-skill display metadata derived from database.json. */
 export interface HeroMeta {
-  /** Presentation-only tier; recommendation scoring does not consume it. */
-  ranking?: HeroRanking;
   season?: number;
 }
 export interface SkillMeta {
-  /** Presentation-only tier; recommendation scoring does not consume it. */
-  ranking?: SkillRanking;
-  category?: SkillCategory;
   season?: number;
 }
 
-/** Database items loaded into state (also the shape api.getDatabaseItems returns). */
 export interface DatabaseItems {
   heroes: string[];
   heroMetadata: Record<string, HeroMeta>;
@@ -53,22 +52,24 @@ export interface DatabaseItems {
   regularSkills: string[];
   orangeRegularSkills: string[];
   heroSkills: string[];
-  /** Latest season represented by either the hero or skill catalog. */
   maxSeason: number;
 }
 
-/**
- * Formatted recommendation produced by `api.getRecommendation` and stored in
- * state. `analysis` is the per-option roster-strength analysis (see
- * `services/recommendationEngine` → `OptionAnalysis`); typed as `unknown[]` here
- * to avoid a cross-import cycle — `AnalysisGrid` narrows it.
- */
+export interface OptionAnalysis {
+  set_index: number;
+  score: number;
+  gap: number;
+  teams: TeamView[];
+}
+
 export interface Recommendation {
-  recommended_set_index?: number;
-  recommended_set?: string[];
-  analysis?: unknown[];
-  round_info?: { round_number: number; round_type: RoundType; [key: string]: unknown };
-  [key: string]: unknown;
+  recommended_set_index: number;
+  recommended_set: string[];
+  analysis: OptionAnalysis[];
+  model_version: string;
+  unknown: UnknownCards;
+  preference: PreferencePrediction | null;
+  round_info: { round_number: number; round_type: RoundType };
 }
 
 export interface ReducerState {
@@ -90,7 +91,6 @@ export interface ReducerState {
   maxSeason: number;
   selectedSeason: number;
   databaseLoaded: boolean;
-  /** Set by RECORD_CHOICE; absent until the first choice is recorded. */
   gameComplete?: boolean;
 }
 
@@ -122,7 +122,9 @@ export type GameAction =
   | { type: 'SET_SUPPORT_HERO'; hero: string }
   | { type: 'SET_SUPPORT_SKILLS'; skills: string[] }
   | { type: 'REMOVE_SUPPORT_HERO' }
-  | { type: 'REMOVE_SUPPORT_SKILL'; skill: string };
+  | { type: 'REMOVE_SUPPORT_SKILL'; skill: string }
+  | { type: 'RECORD_STRATAGEM'; record: StratagemRecord }
+  | { type: 'UNDO_STRATAGEM'; index: number };
 
 export interface GameContextValue {
   state: ReducerState;

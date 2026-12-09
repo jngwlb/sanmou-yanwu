@@ -1,4 +1,4 @@
-import { recommendationData } from '../data';
+import { CATALOG_VERSION } from '../data';
 import type { TelemetryData } from '../types/telemetryData';
 
 const ENDPOINT = '/game-data/telemetry_data.json';
@@ -271,13 +271,17 @@ const preferenceFeatureParts = (
     return null;
   }
   const item = (value: unknown) => isShortString(value, 64);
-  if (parts.length === 1 && parts[0] === 'score') return parts;
+  const shared =
+    (parts[0] === 'score' || parts[0] === 'round_score') && parts[1] === 'lineup'
+      ? [parts[0], ...parts.slice(2)]
+      : parts;
+  if (shared.length === 1 && shared[0] === 'score') return parts;
   if (
-    parts.length === 2 &&
-    parts[0] === 'round_score' &&
-    Number.isInteger(parts[1]) &&
-    (parts[1] as number) >= 1 &&
-    (parts[1] as number) <= maximumRoundNumber
+    shared.length === 2 &&
+    shared[0] === 'round_score' &&
+    Number.isInteger(shared[1]) &&
+    (shared[1] as number) >= 1 &&
+    (shared[1] as number) <= maximumRoundNumber
   ) {
     return parts;
   }
@@ -948,7 +952,7 @@ export const parseTelemetryData = (value: unknown): TelemetryData => {
       value,
       schemaVersion === 2 ? V2_TOP_LEVEL_KEYS : V3_TOP_LEVEL_KEYS
     ) ||
-    value.catalog_version !== recommendationData.catalog.catalog_version ||
+    value.catalog_version !== CATALOG_VERSION ||
     !isRecord(value.summary)
   ) {
     throw new Error('Telemetry artifact contract is invalid');
@@ -1048,8 +1052,8 @@ export const loadTelemetryData = (
     attempt = fetchDefaultTelemetryData(fetch, controller)
       .then((artifact) => {
         if (cacheGeneration === generation && cached === attempt) {
-          resolved = artifact;
           cachedController = null;
+          resolved = artifact;
         }
         return artifact;
       })
@@ -1066,20 +1070,18 @@ export const loadTelemetryData = (
   return cached;
 };
 
-/** Return only already-loaded data so local recommendation can never await I/O. */
 export const getCachedTelemetryData = (): TelemetryData | null => resolved;
 
 export const preloadTelemetryData = (): void => {
   void loadTelemetryData().catch(() => {
-    // A missing or stalled static artifact must not affect local gameplay.
   });
 };
 
 export const clearTelemetryDataCacheForTests = (): void => {
   cacheGeneration += 1;
   const controller = cachedController;
-  cached = null;
   resolved = null;
+  cached = null;
   cachedController = null;
   controller?.abort();
 };

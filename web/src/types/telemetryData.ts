@@ -75,6 +75,11 @@ export interface PreferenceModelArtifactV4
   evaluation: PreferenceEvaluation;
 }
 
+export interface PreferencePrediction {
+  version: string;
+  probabilities: [number, number, number];
+}
+
 export type PreferenceModelArtifact =
   | PreferenceModelArtifactV3
   | PreferenceModelArtifactV4;
@@ -127,9 +132,7 @@ export interface TelemetryData {
   summary: {
     event_count: number;
     invalid_event_count: number;
-    /** Exact count in the frozen schema-v2/v3 contracts. */
     session_count?: number;
-    /** Aggregate-only estimate introduced by schema v4. */
     estimated_session_count?: number;
     recommendation_accepted_count?: number;
     preference_event_count: number;
@@ -137,21 +140,6 @@ export interface TelemetryData {
     preference_model_versions: { version: string; event_count: number }[];
   };
   rounds: TelemetryRoundAggregate[];
-  /** Schema v2 uses null; schema v3+ emits a status-bearing object. */
   preference_model: PreferenceModelArtifact | null;
-  /** Added in schema v3; absent from the frozen schema-v2 hand-off. */
   analytics?: TelemetryAnalytics;
-}
-
-export interface PreferencePrediction {
-  version: string;
-  probabilities: [number, number, number];
-  top_index: number;
-  probability_margin: number;
-  meaningful_margin: number;
-  /**
-   * Complete, non-causal sentence describing up to two readable model signals
-   * for the preference-top option versus the paired-model top option.
-   */
-  explanation_driver: string;
 }

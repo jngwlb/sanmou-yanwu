@@ -26,6 +26,7 @@ export interface RoundTelemetryEvent {
 export interface RoundTelemetryInput {
   roundNumber: number;
   roundType: RoundType;
+  modelVersion: string;
   poolBefore: {
     heroes: string[];
     skills: string[];
@@ -33,7 +34,7 @@ export interface RoundTelemetryInput {
     skillsSupport?: string[];
   };
   offeredSets: string[][];
-  pairedScores: number[];
+  scores: number[];
   recommendedIndex: number;
   chosenIndex: number;
   preferenceModelVersion?: string | null;

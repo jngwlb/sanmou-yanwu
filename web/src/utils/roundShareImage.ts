@@ -53,8 +53,7 @@ const TITLE_FONT = '"Songti SC", STSong, serif';
 
 export interface ShareTeam {
   slots: Array<{ hero: string | null; skills: [string | null, string | null] }>;
-  score: number | null;
-  winChance: number;
+  strength: number | null;
 }
 
 export interface RoundShareImageInput {
@@ -94,11 +93,12 @@ export const getRoundShareGroupTitle = (
   `第 ${groupIndex + 1} 组${groupIndex === recommendedSetIndex ? ' · AI 推荐' : ''}`;
 
 export const getRoundShareTeamScoreLines = (team: ShareTeam): string[] =>
-  team.score === null
+  team.slots.every((slot) => !slot.hero)
     ? ['空']
-    : [`评分 ${(team.score * 10).toFixed(1)}`, `胜率 ${Math.round(team.winChance * 100)}%`];
+    : team.strength === null
+      ? []
+      : [`评分 ${Math.round(team.strength * 100)}`];
 
-/** Exported for deterministic layout tests without requiring a browser canvas. */
 export const getRoundShareImageLayout = (
   input: Pick<RoundShareImageInput, 'unallocatedHeroes' | 'unallocatedSkills'>
 ): RoundShareLayout => {
@@ -108,16 +108,16 @@ export const getRoundShareImageLayout = (
   const section = (count: number) =>
     count > 0 ? 30 + 38 + count * POOL_CARD_HEIGHT + (count - 1) * POOL_GAP : 0;
   const height = Math.ceil(
-    40 + // top padding
-      38 + // round and season badges
-      24 + // gap before candidate groups
+    40 +
+      38 +
+      24 +
       CANDIDATE_GROUP_HEIGHT +
-      42 + // gap before teams
-      50 + // team builder title
+      42 +
+      50 +
       TEAM_SECTION_HEIGHT +
       section(heroRows) +
       section(skillRows) +
-      44 // bottom padding
+      44
   );
   return { height, heroRows, skillRows };
 };
@@ -356,10 +356,6 @@ const canvasToPng = (canvas: HTMLCanvasElement): Promise<Blob> =>
     }, 'image/png');
   });
 
-/**
- * Render a stable, controls-free PNG containing all candidate sets and the
- * team builder, independent of the responsive disclosure state.
- */
 export async function renderRoundShareImage(
   input: RoundShareImageInput
 ): Promise<Blob> {
@@ -470,7 +466,7 @@ export async function renderRoundShareImage(
     );
     context.restore();
 
-    set.forEach((name, itemIndex) => {
+    set.forEach((_name, itemIndex) => {
       const card = candidateCards[candidateOffset + itemIndex];
       drawShareCard(
         context,

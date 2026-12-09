@@ -1,88 +1,29 @@
 const { test, expect } = require('@playwright/test');
-const {
-  seedGame, makeGameState,
-  heroesWithMeta, heroChipLabel, rankedSkills, skillChipLabel, anySkills,
-} = require('./helpers');
+const { seedGame, makeGameState, fixtureHeroes, anySkills } = require('./helpers');
+const lineupModel = require('../public/game-data/lineup_model.json');
 
-// Acceptance tests for the labels added to 选项分析 (option analysis):
-//   - hero rounds: each candidate hero chip shows `名 · 档位`
-//   - skill rounds: ranked candidate chips show `名 · 档位`
-// See web/src/components/game/AnalysisGrid.js (itemChipLabel).
-//
-// Labels must appear ONLY inside 选项分析 — the rest of the app (team chips,
-// autocomplete, setup form) was intentionally left showing bare names.
-
-test.describe('选项分析 — hero & skill labels', () => {
-  test('sanmouDebug exports not-ready and exact recommendation contexts', async ({ page }) => {
-    const team = heroesWithMeta.slice(0, 4);
-    const candidates = heroesWithMeta.slice(4, 13);
-    await seedGame(
-      page,
-      makeGameState({ roundNumber: 1, heroes: team, skills: anySkills(8) }),
-      {
-        set1: candidates.slice(0, 3),
-        set2: candidates.slice(3, 6),
-        set3: candidates.slice(6, 9),
+async function serveModelThatScoresByHandicapAlone(page, handicap) {
+  await page.route('**/game-data/lineup_model.json', (route) =>
+    route.fulfill({
+      json: {
+        ...lineupModel,
+        layers: 1,
+        references: lineupModel.references.slice(0, 1),
+        hero_prior: lineupModel.heroes.map((hero) => (handicap[hero] ?? 0) / lineupModel.prior_weight),
       },
-    );
-
-    const before = await page.evaluate(() => JSON.parse(window.sanmouDebug()));
-    expect(before).toMatchObject({
-      page: 'candidate-suggestion',
-      status: 'not-ready',
-    });
-
-    await page.getByRole('button', { name: '获取 AI 推荐' }).click();
-    await expect(page.getByText('选项分析')).toBeVisible({ timeout: 15000 });
-    const after = await page.evaluate(() => JSON.parse(window.sanmouDebug()));
-    expect(after).toMatchObject({
-      schema: 'sanmou-recommendation-debug/v1',
-      page: 'candidate-suggestion',
-      status: 'ready',
-    });
-    expect(after.options).toHaveLength(3);
-    expect(after.decision.ranking).toHaveLength(3);
-    expect(after.options[0].score_calculation.length).toBeGreaterThan(0);
-    expect(after.model).not.toHaveProperty('weights');
+    })
+  );
+  await page.route('**/game-data/lineup_model.bin*', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: Buffer.alloc((await response.body()).length) });
   });
+}
 
-  test('successful round-prompt copies record the GA event without prompt data', async ({
-    page,
-    context,
-  }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    const team = heroesWithMeta.slice(0, 4);
-    const candidates = heroesWithMeta.slice(4, 13);
-
-    await seedGame(
-      page,
-      makeGameState({ roundNumber: 1, heroes: team, skills: anySkills(8) }),
-      {
-        set1: candidates.slice(0, 3),
-        set2: candidates.slice(3, 6),
-        set3: candidates.slice(6, 9),
-      },
-    );
-
-    await page.getByRole('button', { name: '复制 AI 分析提示词' }).click();
-    await expect(page.getByText('提示词已复制到剪贴板')).toBeVisible();
-
-    const analyticsEvents = await page.evaluate(() =>
-      (window.dataLayer || [])
-        .filter((entry) => entry?.[0] === 'event')
-        .map((entry) => [entry[0], entry[1], entry.length])
-    );
-    expect(analyticsEvents).toContainEqual([
-      'event',
-      'copy_round_analysis_prompt',
-      2,
-    ]);
-  });
-
+test.describe('选项分析', () => {
   test('desktop: all three option sets share one horizontal row', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    const team = heroesWithMeta.slice(0, 4);
-    const candidates = heroesWithMeta.slice(4, 13);
+    const team = fixtureHeroes.slice(0, 4);
+    const candidates = fixtureHeroes.slice(4, 13);
 
     await seedGame(
       page,
@@ -90,7 +31,6 @@ test.describe('选项分析 — hero & skill labels', () => {
       { set1: candidates.slice(0, 3), set2: candidates.slice(3, 6), set3: candidates.slice(6, 9) },
     );
 
-    await page.getByRole('button', { name: '获取 AI 推荐' }).click();
     const cards = page.getByTestId('analysis-set-card');
     await expect(cards).toHaveCount(3, { timeout: 15000 });
     const boxes = await cards.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect()));
@@ -100,10 +40,10 @@ test.describe('选项分析 — hero & skill labels', () => {
     expect(boxes[1].x).toBeLessThan(boxes[2].x);
   });
 
-  test('score comparison: current roster score + per-option 评分, no 火力', async ({ page }) => {
+  test('each option shows its gap to the best set and the lineup it leads to', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    const team = heroesWithMeta.slice(0, 4);
-    const candidates = heroesWithMeta.slice(4, 13);
+    const team = fixtureHeroes.slice(0, 4);
+    const candidates = fixtureHeroes.slice(4, 13);
 
     await seedGame(
       page,
@@ -111,103 +51,48 @@ test.describe('选项分析 — hero & skill labels', () => {
       { set1: candidates.slice(0, 3), set2: candidates.slice(3, 6), set3: candidates.slice(6, 9) },
     );
 
-    // The 当前阵容 heading keeps the roster score beside it before any AI request.
-    const rosterScore = page.getByTestId('current-roster-score');
-    await expect(rosterScore).toBeVisible({ timeout: 15000 });
-    await expect(rosterScore).toHaveText(/评分 -?\d+\.\d/);
+    const cards = page.getByTestId('analysis-set-card');
+    await expect(page.getByTestId('option-score-0')).toBeVisible({ timeout: 60000 });
 
-    await page.getByRole('button', { name: '获取 AI 推荐' }).click();
-
-    // Each option card shows a signed one-decimal 评分.
+    const recommended = page.locator('[data-testid="analysis-set-card"][data-ai-recommended="true"]');
+    await expect(recommended).toHaveCount(1);
+    await expect(recommended.locator('[data-testid^="option-score-"]')).toHaveText('最优');
     for (const i of [0, 1, 2]) {
-      const optionScore = page.getByTestId(`option-score-${i}`);
-      await expect(optionScore).toBeVisible();
-      await expect(optionScore).toHaveText(/评分：[+−]\d+\.\d/);
+      await expect(page.getByTestId(`option-score-${i}`)).toHaveText(/^(最优|比最优低\d+\.\d)$/);
+      await expect(page.getByTestId(`option-preference-${i}`)).toHaveText(
+        /^玩家选择 \d+%$/
+      );
+      const lineup = cards.nth(i).getByTestId('option-lineup');
+      await expect(lineup).toContainText('队伍一');
+      await expect(lineup.getByTestId('option-team-score').first()).toHaveText(/^评分 \d+$/);
+      const offered = candidates.slice(3 * i, 3 * i + 3);
+      const bold = await lineup.locator('strong').allTextContents();
+      expect(bold.length).toBeGreaterThan(0);
+      expect(bold.every((name) => offered.includes(name))).toBe(true);
     }
 
-    // Candidate rows stay visible without a misleading additive heading.
-    await expect(page.getByText('单项加分:')).toHaveCount(0);
-
-    // The standalone fire baseline panel and all fire bars are gone.
-    await expect(page.getByTestId('fire-baseline-card')).toHaveCount(0);
-    await expect(page.getByTestId('fire-bar-current')).toHaveCount(0);
-    await expect(page.getByTestId('fire-bar-option-0')).toHaveCount(0);
-    await expect(page.getByTestId('fire-bar-option-1')).toHaveCount(0);
-    await expect(page.getByTestId('fire-bar-option-2')).toHaveCount(0);
-
-    // No 火力 terminology anywhere, and removed blocks/wording are absent.
-    await expect(page.getByText(/火力/)).toHaveCount(0);
-    await expect(page.getByText('当前阵容火力')).toHaveCount(0);
-    await expect(page.getByText('选择后火力')).toHaveCount(0);
-    await expect(page.getByText('本轮增加')).toHaveCount(0);
-    await expect(page.getByText('推荐理由:')).toHaveCount(0);
-    await expect(page.getByText('可能减分项:')).toHaveCount(0);
-    await expect(page.getByText(/项特征/)).toHaveCount(0);
+    await expect(page.getByTestId('current-roster-score')).toHaveCount(0);
+    await expect(page.getByText(/单项|玩家选择最高/)).toHaveCount(0);
+    await expect(page.getByRole('button', { name: '复制 AI 分析提示词' })).toHaveCount(0);
+    await expect(page.getByText(/[SABCD]档/)).toHaveCount(0);
   });
 
-  test('hero round: candidate chips show hero ranking', async ({ page }) => {
-    // 4 team heroes + 9 distinct candidate heroes (3 per option set), all with metadata.
-    const team = heroesWithMeta.slice(0, 4);
-    const candidates = heroesWithMeta.slice(4, 13);
-
-    await seedGame(
-      page,
-      makeGameState({ roundNumber: 1, heroes: team, skills: anySkills(8) }),
-      {
-        set1: candidates.slice(0, 3),
-        set2: candidates.slice(3, 6),
-        set3: candidates.slice(6, 9),
-      },
-    );
-
-    await page.getByRole('button', { name: '获取 AI 推荐' }).click();
-    await expect(page.getByText('选项分析')).toBeVisible({ timeout: 15000 });
-
-    // Every candidate hero renders its labeled chip in 选项分析 (labels render
-    // nowhere else — see the scoping test below).
-    for (const hero of candidates) {
-      await expect(page.getByText(heroChipLabel(hero), { exact: true }).first()).toBeVisible();
-    }
-  });
-
-  test('skill round: ranked candidate chips show skill ranking', async ({ page }) => {
-    const team = heroesWithMeta.slice(0, 4);
-    const candidates = rankedSkills.slice(0, 9);
-
-    await seedGame(
-      page,
-      // Round 2 is a skill round (see gameLogic.getRoundType).
-      makeGameState({ roundNumber: 2, heroes: team, skills: anySkills(8) }),
-      {
-        set1: candidates.slice(0, 3),
-        set2: candidates.slice(3, 6),
-        set3: candidates.slice(6, 9),
-      },
-    );
-
-    await page.getByRole('button', { name: '获取 AI 推荐' }).click();
-    await expect(page.getByText('选项分析')).toBeVisible({ timeout: 15000 });
-
-    for (const skill of candidates) {
-      await expect(page.getByText(skillChipLabel(skill), { exact: true }).first()).toBeVisible();
-    }
-  });
-
-  test('labels stay scoped to 选项分析 — team chips remain bare names', async ({ page }) => {
-    const team = heroesWithMeta.slice(0, 4);
-    const candidates = heroesWithMeta.slice(4, 13);
-
+  test('a set less than 0.05 behind the best is a tie and one further behind shows its gap', async ({ page }) => {
+    const seen = fixtureHeroes.filter((hero) => lineupModel.heroes.includes(hero));
+    const team = seen.slice(0, 4);
+    const candidates = seen.slice(4, 13);
+    await serveModelThatScoresByHandicapAlone(page, { [candidates[3]]: 0.049, [candidates[6]]: 0.051 });
     await seedGame(
       page,
       makeGameState({ roundNumber: 1, heroes: team, skills: anySkills(8) }),
       { set1: candidates.slice(0, 3), set2: candidates.slice(3, 6), set3: candidates.slice(6, 9) },
     );
 
-    // The current-team area shows the team heroes; they must NOT carry the label.
-    const teamHero = team[0];
-    await expect(
-      page.getByRole('img', { name: `${teamHero}武将卡面`, exact: true }).first()
-    ).toBeVisible({ timeout: 15000 });
-    await expect(page.getByText(heroChipLabel(teamHero), { exact: true })).toHaveCount(0);
+    await expect(page.getByTestId('option-score-0')).toHaveText('最优', { timeout: 60000 });
+    await expect(page.getByTestId('option-score-1')).toHaveText('最优');
+    await expect(page.getByTestId('option-score-2')).toHaveText('比最优低0.1');
+    const recommended = page.locator('[data-testid="analysis-set-card"][data-ai-recommended="true"]');
+    await expect(recommended).toHaveCount(1);
+    await expect(recommended.getByTestId('option-score-0')).toBeVisible();
   });
 });

@@ -1,4 +1,3 @@
-"""Verified deterministic normalization for pinned multi-season Yanwu assets."""
 from __future__ import annotations
 
 import hashlib
@@ -34,7 +33,7 @@ _SHA256_RE = re.compile(r"[0-9a-f]{64}")
 
 
 class InvalidYanwuCorpus(ValueError):
-    """Raised when a manifest, source release, or normalized cache is invalid."""
+    pass
 
 
 def _reject_constant(value: str) -> None:
@@ -183,10 +182,6 @@ def raw_cache_path(asset: Mapping[str, Any], cache_dir: Path) -> Path:
     return cache_dir / f"{asset['sha256']}.ywrlib.json"
 
 
-def default_normalized_cache_path(manifest_path: Path, cache_dir: Path) -> Path:
-    return normalized_cache_path(load_manifest(manifest_path), cache_dir)
-
-
 def _parse_timestamp(value: Any, description: str) -> str:
     if not isinstance(value, str) or not value:
         raise InvalidYanwuCorpus(f"{description} must be a non-empty timestamp")
@@ -321,13 +316,6 @@ def normalize_releases(
     default_skill: Mapping[str, str],
     catalog_skills: set[str] | frozenset[str],
 ) -> dict[str, Any]:
-    """Normalize cumulative assets, assigning each report to first appearance.
-
-    Assets are processed in ascending manifest season. Every later asset must be
-    cumulative and every repeated report ID must be byte-equivalent after
-    removing only its rewritten raw ``season`` field. The first asset containing
-    an ID therefore provides that report's deterministic inferred season.
-    """
     assets = manifest["assets"]
     if len(releases) != len(assets):
         raise InvalidYanwuCorpus("Yanwu release asset count does not match manifest")
@@ -483,7 +471,6 @@ def normalize_release(
     default_skill: Mapping[str, str],
     catalog_skills: set[str] | frozenset[str],
 ) -> dict[str, Any]:
-    """Compatibility helper for focused one-asset tests."""
     if len(manifest["assets"]) != 1:
         raise InvalidYanwuCorpus(
             "normalize_release requires a one-asset manifest; use normalize_releases"
@@ -503,7 +490,6 @@ def load_normalized_corpus(
     *,
     catalog_version: str,
 ) -> dict[str, Any]:
-    """Load and validate a normalized cache before model consumption."""
     value = _exact_keys(
         _load_json(path, "normalized Yanwu corpus"),
         {
@@ -774,7 +760,6 @@ def sync_corpus(
     default_skill: Mapping[str, str],
     catalog_skills: set[str] | frozenset[str],
 ) -> tuple[Path, dict[str, Any], bool]:
-    """Ensure all pinned assets and their authenticated normalized corpus exist."""
     manifest = load_manifest(manifest_path)
     normalized_path = normalized_cache_path(manifest, cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)

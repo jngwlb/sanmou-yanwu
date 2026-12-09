@@ -1,6 +1,9 @@
+import type { LayoutCards } from './lineupProtocol';
+import type { TeamView } from './lineupSearch';
+
 export const TEAM_COUNT = 3;
 export const TEAM_SIZE = 3;
-export const TEAM_BUILDER_STORAGE_VERSION = 3;
+export const TEAM_BUILDER_STORAGE_VERSION = 4;
 
 export interface TeamSlot {
   hero: string | null;
@@ -14,18 +17,15 @@ export type TeamBuilderMode = 'auto' | 'manual';
 export interface LayoutPosition {
   team: number;
   slot: number;
-  /** `'hero'` or the skill slot index. */
   field: 'hero' | 0 | 1;
 }
 
 export interface MoveSource {
   kind: 'hero' | 'skill';
   name: string;
-  /** `null` when the item comes from 当前阵容. */
   from: LayoutPosition | null;
 }
 
-/** `null` returns the item to 当前阵容. */
 export type MoveTarget = LayoutPosition | null;
 
 export interface StoredTeamBuilder {
@@ -47,6 +47,27 @@ export const cloneLayout = (layout: TeamLayout): TeamLayout =>
     team.map((slot) => ({ hero: slot.hero, skills: [slot.skills[0], slot.skills[1]] }))
   );
 
+export const layoutCards = (layout: TeamLayout): LayoutCards => ({
+  layoutHeroes: layout.flatMap((team) => team.map((slot) => slot.hero ?? '')),
+  layoutSkills: layout.flatMap((team) =>
+    team.flatMap((slot) => slot.skills.map((skill) => skill ?? ''))
+  ),
+});
+
+export function layoutFromTeams(teams: TeamView[], strongestFirst: boolean): TeamLayout {
+  const ordered = strongestFirst
+    ? [...teams].sort((a, b) => (b.strength ?? -1) - (a.strength ?? -1))
+    : teams;
+  return ordered.map((team) =>
+    team.heroes.map((hero, slot) => ({
+      hero: hero || null,
+      skills: hero
+        ? [team.skills[2 * slot] || null, team.skills[2 * slot + 1] || null]
+        : [null, null],
+    }))
+  );
+}
+
 export const layoutPoolKey = (heroes: string[], skills: string[]): string =>
   JSON.stringify([[...new Set(heroes)].sort(), [...new Set(skills)].sort()]);
 
@@ -62,10 +83,6 @@ export function placedItems(layout: TeamLayout): { heroes: Set<string>; skills: 
   return { heroes, skills };
 }
 
-/**
- * Keep only pool items, each at most once, never a skill without a hero, and
- * never a hero's own signature skill.
- */
 export function normalizeLayout(
   layout: unknown,
   heroes: string[],
@@ -128,19 +145,13 @@ const itemAt = (layout: TeamLayout, at: LayoutPosition): string | null => {
   return at.field === 'hero' ? slot.hero : slot.skills[at.field];
 };
 
-/**
- * Apply one move. A hero carries its skills; moving onto an occupied slot swaps
- * the two slots. Invalid moves return the layout unchanged.
- */
 export function applyMove(
   layout: TeamLayout,
   source: MoveSource,
   target: MoveTarget,
   defaultSkill: Record<string, string>
 ): TeamLayout {
-  // Dropping a 当前阵容 card back onto 当前阵容 is not a move.
   if (target === null && !source.from) return layout;
-  // The layout can change during a drag or while the picker is open.
   const from =
     source.from && itemAt(layout, source.from) === source.name
       ? source.from

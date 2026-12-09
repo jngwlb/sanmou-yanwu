@@ -11,8 +11,6 @@ import type { DatabaseItems } from './types/game';
 import RouteSeo from './seo/RouteSeo';
 import type { RouteComponents } from './routeComponents';
 import GameLoadingPanel from './components/common/GameLoadingPanel';
-// Keep the immersive route's critical CSS in the shared entry so its
-// prerender remains fully styled when JavaScript is disabled.
 
 interface AppProps {
   databaseItems?: DatabaseItems | null;
@@ -41,7 +39,6 @@ function App({ databaseItems, routeComponents }: AppProps) {
   const {
     Analytics,
     Contributors,
-    YanwuGuide,
     NotFound,
   } = routeComponents;
   const routeFallback = (
@@ -64,7 +61,6 @@ function App({ databaseItems, routeComponents }: AppProps) {
                 <Route path="/" element={<GameAdvisor />} />
                 <Route path="/analytics" element={<Analytics />} />
                 <Route path="/contributors" element={<Contributors />} />
-                <Route path="/guides/yanwu" element={<YanwuGuide />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
               <HydrationCurtainDismissal />
