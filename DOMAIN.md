@@ -47,10 +47,8 @@ Facts the code cannot express. Rules for agents are in [AGENTS.md](AGENTS.md).
   a card's text rules out is taught by example from
   `data/lineup_teacher.json` during training, never written as a rule in the
   search or in the browser.
-- The export holds two networks, one for how likely a team is fielded and one
-  for strength, because the two objectives overfit at different epochs. The
-  loss that ranks layouts uses only the first, so the win head does not learn
-  how players arrange cards.
+- Two networks predict how likely a team is fielded and its strength. Only the
+  first ranks layouts, so the win head does not learn how players arrange cards.
 - The three-choice search searches each enlarged pool a second time from
   fresh starts. This is deliberate: offered sets often differ by less than
   the first pass misses.
