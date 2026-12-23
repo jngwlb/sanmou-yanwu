@@ -15,9 +15,7 @@ export const C = {
   DEALT_MODE: 'catmul',
   DEALT_FLOOR: 0.05,
   TAKEN_MODE: 'typeadd',
-  HEAL_A: 1.41, HEAL_B: -71,
   HEAL2_ZL: 0.698, HEAL2_TS: 0.898, HEAL2_B: -51.1,
-  HEAL3_ZL: 0.001846, HEAL3_TS: 0.001049, HEAL3_B: 124.2,
   HEAL_TROOPS: 1.28,
   FORBID_HEAL: 0.3,
   RESIST_ROUND: 0.75,
@@ -65,6 +63,13 @@ export function dealtCategory(cat, executor, owner) {
   return 0;
 }
 
+export function takenCategory(cat, victim) {
+  if (cat === 'normal') return victim(PROP.NORMAL_TAKEN);
+  if (cat === '主动') return victim(PROP.ACTIVE_TAKEN);
+  if (cat === '追击') return victim(PROP.PURSUIT_TAKEN);
+  return 0;
+}
+
 export function statRatio(A, D, c = C) {
   return c.K0 * (A + c.C) / (D + c.C);
 }
@@ -77,8 +82,12 @@ export function scaledBase(A, D, troops, c = C) {
   return statRatio(A, D, c) * troopTerm(A, D, troops, c);
 }
 
-export function flat(troops, c = C) {
-  return c.F0 + c.F1 * troops / 1000;
+export function flat(troops, c = C, takenCat = 0) {
+  return (c.F0 + c.F1 * troops / 1000) * (1 + takenCat);
+}
+
+export function ambushAbsorption(damage, pool, c = C) {
+  return Math.min(pool, Math.floor(damage * c.AMBUSH_SHARE));
 }
 
 export function counter(attType, vicType, c = C) {
@@ -88,7 +97,7 @@ export function counter(attType, vicType, c = C) {
 
 export function damage(o, c = C) {
   const scaled = scaledBase(o.A, o.D, o.troops, c) * o.coef * o.mult * (o.counter ?? 1);
-  const fl = flat(o.troops, c) * (c.FLAT_COEF ? o.coef : 1) * (c.FLAT_COUNTER ? (o.counter ?? 1) : 1);
+  const fl = flat(o.troops, c, o.takenCat) * (c.FLAT_COEF ? o.coef : 1) * (c.FLAT_COUNTER ? (o.counter ?? 1) : 1);
   return (scaled + fl) * (o.hit ?? 1);
 }
 
@@ -97,8 +106,9 @@ export function propMultiplier(m, c = C) {
   const lvD = m.levelDealt ?? 0, lvT = m.levelTaken ?? 0;
   if (c.LEVEL_MODE === 'add') m = { ...m, dealt: m.dealt + lvD, taken: m.taken - lvT };
   const dealt = c.DEALT_MODE === 'mul' ? floor((1 + m.dealt) * (1 + m.dealtType)) * (1 + m.dealtCat) : c.DEALT_MODE === 'catmul' ? floor(1 + m.dealt + m.dealtType) * (1 + m.dealtCat) : floor(1 + m.dealt + m.dealtType + m.dealtCat);
+  const combined = 1 + m.taken + m.takenType + 0.4 * m.taken * m.takenType;
   const taken = c.TAKEN_MODE === 'mul' ? (1 + m.taken) * (1 + m.takenType) * (1 + m.takenCat) : c.TAKEN_MODE === 'add' ? 1 + m.taken + m.takenType + m.takenCat
-    : c.TAKEN_MODE === 'semi' ? (1 + m.taken) * (1 + m.takenType + m.takenCat) : (1 + m.taken + m.takenType) * (1 + m.takenCat);
+    : c.TAKEN_MODE === 'semi' ? (1 + m.taken) * (1 + m.takenType + m.takenCat) : combined * (1 + m.takenCat);
   const lv = c.LEVEL_MODE === 'add' ? 1 : (1 + lvD) * (1 - lvT);
   return Math.max(0, dealt) * Math.max(0, taken) * lv;
 }
@@ -126,22 +136,29 @@ export function parseDamageSpecs(desc) {
   return out;
 }
 
-export function healBase(stats, mode, c = C) {
-  if (mode === 'zlts') return c.HEAL2_ZL * stats.zl + c.HEAL2_TS * stats.ts + c.HEAL2_B;
-  if (mode === 'zlts2') return c.HEAL3_ZL * stats.zl ** 2 + c.HEAL3_TS * stats.ts ** 2 + c.HEAL3_B;
-  const x = mode === 'max' ? Math.max(stats.wl, stats.zl, stats.ts, stats.xg) : stats.zl;
-  return c.HEAL_A * x + c.HEAL_B;
+export function healBase(stats, mode, troops, c = C) {
+  if (mode === 'zlts') return Math.max(0, c.HEAL2_ZL * stats.zl + c.HEAL2_TS * stats.ts + c.HEAL2_B + c.HEAL_TROOPS * troops / 1000);
+  const x = mode === 'max' ? Math.max(stats.wl, stats.zl, stats.ts, stats.xg) : stats[mode];
+  return 90 + 0.0025704 * (Math.max(20, x) + 10) ** 2 + 1.8 * troops ** 0.3;
 }
 
 export function heal({ rate, stats, mode, healTaken = 0, troops }, c = C) {
-  return rate * Math.max(0, healBase(stats, mode, c) + c.HEAL_TROOPS * troops / 1000) * (1 + healTaken);
+  const part = (stat) => Math.ceil(rate * healBase(stats, stat, troops, c) * (1 + healTaken));
+  if (typeof mode === 'object') return Object.entries(mode).reduce((sum, [stat, weight]) => sum + weight * part(stat), 0);
+  return part(mode);
 }
+
+export const healMode = (text) => /统率/.test(text) && /智力/.test(text) ? 'zlts' : /最高属性/.test(text) ? 'max' : /武力/.test(text) ? 'wl' : 'zl';
 
 export function parseHealSpecs(desc) {
   const out = [];
   if (!desc) return out;
   const re = /治疗率(?:为)?[:：]?(\d+(?:\.\d+)?)%[，,]?\s*受?([^）)。；]*)/g;
   let m;
-  while ((m = re.exec(desc))) out.push({ rate: Number(m[1]) / 100, mode: /统率/.test(m[2]) && /智力/.test(m[2]) ? 'zlts' : /最高属性/.test(m[2]) ? 'max' : 'zl' });
+  while ((m = re.exec(desc))) {
+    const mode = healMode(m[2]);
+    const second = mode === 'zlts' ? 'ts' : /智力.*先攻/.test(m[2]) ? 'xg' : null;
+    out.push({ rate: Number(m[1]) / 100, mode, second });
+  }
   return out;
 }
