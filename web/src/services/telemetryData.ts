@@ -1,7 +1,8 @@
 import { CATALOG_VERSION } from '../data';
 import type { TelemetryData } from '../types/telemetryData';
+import { publicUrl } from '../publicUrl';
 
-const ENDPOINT = '/game-data/telemetry_data.json';
+const ENDPOINT = publicUrl('/game-data/telemetry_data.json');
 const STATIC_FETCH_TIMEOUT_MS = 5_000;
 
 const MIN_RATE_SUPPORT = 10;

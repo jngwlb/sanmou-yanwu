@@ -1,4 +1,5 @@
 import manifestRaw from 'virtual:game-assets-manifest';
+import { publicUrl } from './publicUrl';
 
 export type GameAssetKind = 'hero' | 'tactic';
 export type GameAssetQuality = 'orange' | 'purple';
@@ -72,9 +73,11 @@ export const gameAssetManifest: GameAssetManifest = {
 export const getGameAsset = (
   name: string,
   kind: GameAssetKind
-): GameAssetEntry | null =>
-  (kind === 'hero'
+): GameAssetEntry | null => {
+  const entry = (kind === 'hero'
     ? gameAssetManifest.heroes[name]
     : gameAssetManifest.tactics[name]) ?? null;
+  return entry ? { ...entry, path: publicUrl(entry.path) } : null;
+};
 
-export const GAME_CARD_FALLBACK = '/game-assets/card-fallback.svg';
+export const GAME_CARD_FALLBACK = publicUrl('/game-assets/card-fallback.svg');

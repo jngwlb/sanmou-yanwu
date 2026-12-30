@@ -1,11 +1,12 @@
 import type { StatKey } from './simulatorSetup';
+import { publicUrl } from '../publicUrl';
 
 export type HeroStats = Record<string, Record<StatKey, number>>;
 
 let loading: Promise<HeroStats> | null = null;
 
 export const loadHeroStats = (): Promise<HeroStats> => {
-  loading ??= fetch('/game-data/database.json')
+  loading ??= fetch(publicUrl('/game-data/database.json'))
     .then((response) => {
       if (!response.ok) throw new Error(`database: HTTP ${response.status}`);
       return response.json() as Promise<{ heroes: Record<string, { stats: Record<StatKey, number> }> }>;

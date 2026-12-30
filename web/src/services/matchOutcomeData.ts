@@ -8,7 +8,9 @@ import type {
   MatchOutcomeData,
 } from '../types/matchOutcomeData';
 
-const ENDPOINT = '/game-data/match_outcomes.json';
+import { publicUrl } from '../publicUrl';
+
+const ENDPOINT = publicUrl('/game-data/match_outcomes.json');
 const TOP_KEYS = ['schema', 'summary', 'minimum_comparison_support', 'rows'];
 const SUMMARY_KEYS = [
   'eligible_session_count',

@@ -102,7 +102,7 @@ export default defineConfig({
   worker: {
     plugins: () => [gameDatabase()],
   },
-  base: '/',
+  base: process.env.BASE_URL || '/',
   server: {
     port: 3000,
     strictPort: true,

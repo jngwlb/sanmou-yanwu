@@ -1,4 +1,5 @@
 import { defaultSkill } from '../data';
+import { publicUrl } from '../publicUrl';
 import { LineupScorer, type LineupModelMeta } from '../services/lineupModel';
 import { LineupEngine } from '../services/lineupSearch';
 import type {
@@ -13,7 +14,7 @@ const scope = self as unknown as {
   postMessage: (message: LineupResponse) => void;
 };
 
-const MODEL_URL = '/game-data/lineup_model';
+const MODEL_URL = publicUrl('/game-data/lineup_model');
 const LINEUP_STARTS = 18;
 
 let engines: Promise<Record<'legacy' | 'optimized', LineupEngine>> | null = null;

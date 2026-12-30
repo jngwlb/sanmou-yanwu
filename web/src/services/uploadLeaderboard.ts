@@ -3,8 +3,9 @@ import {
   validateUploaderName,
 } from '../utils/uploaderName';
 import type { UploadLeaderboardData } from '../types/uploadLeaderboard';
+import { publicUrl } from '../publicUrl';
 
-const ENDPOINT = '/game-data/web_upload_data.json';
+const ENDPOINT = publicUrl('/game-data/web_upload_data.json');
 const TOP_LEVEL_KEYS = [
   'schema_version',
   'updated_date',

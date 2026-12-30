@@ -12,7 +12,7 @@ api.getDatabaseItems()
   .then(databaseItems => {
     const app = (
       <CacheProvider value={createEmotionCache()}>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <App
             databaseItems={databaseItems}
             routeComponents={clientRouteComponents}

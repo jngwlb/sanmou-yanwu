@@ -1,5 +1,6 @@
 import fitted from '../../../sim/fitted.json';
 import { createSimulator } from '../services/simulation';
+import { publicUrl } from '../publicUrl';
 import type { SimulatorRequest, SimulatorResponse } from '../services/simulatorProtocol';
 
 const scope = self as unknown as {
@@ -11,7 +12,7 @@ let simulator: Promise<ReturnType<typeof createSimulator>> | null = null;
 
 const loadSimulator = () => {
   simulator ??= (async () => {
-    const response = await fetch('/game-data/database.json');
+    const response = await fetch(publicUrl('/game-data/database.json'));
     if (!response.ok) throw new Error(`database: HTTP ${response.status}`);
     return createSimulator(fitted, await response.json());
   })();

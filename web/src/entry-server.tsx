@@ -44,7 +44,10 @@ export const renderRoute = async (
     createEmotionServer(cache);
   const appHtml = renderToString(
     <CacheProvider value={cache}>
-      <StaticRouter location={route.path}>
+      <StaticRouter
+        location={`${import.meta.env.BASE_URL}${route.path.slice(1)}`}
+        basename={import.meta.env.BASE_URL}
+      >
         <App
           databaseItems={databaseItems}
           routeComponents={routeComponents}
