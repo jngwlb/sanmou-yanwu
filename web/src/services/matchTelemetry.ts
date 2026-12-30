@@ -4,8 +4,7 @@ import type {
   MatchOutcomeTelemetryInput,
 } from '../types/telemetry';
 import { getOrCreateTelemetrySession } from '../utils/telemetryStorage';
-
-const ENDPOINT = '/api/telemetry/matches';
+import { postTelemetryEvents } from './telemetryTransport';
 const QUEUE_KEY = 'sanmouMatchTelemetryQueueV1';
 const MAX_UPLOAD_BATCH = 8;
 const MAX_QUEUE_SIZE = 12;
@@ -86,18 +85,13 @@ export const flushMatchTelemetryQueue = async (
       const batch = loadMatchTelemetryQueue().slice(0, MAX_UPLOAD_BATCH);
       if (!batch.length) return;
       try {
-        const response = await fetcher(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ events: batch }),
-          keepalive: true,
-        });
-        let result: { ok?: boolean } | null = null;
-        try {
-          result = await response.json() as { ok?: boolean };
-        } catch {
-        }
-        if ((response.ok && result?.ok === true) || [400, 413, 422].includes(response.status)) {
+        const delivery = await postTelemetryEvents(
+          'match_outcome_telemetry',
+          'matches',
+          batch,
+          fetcher,
+        );
+        if (delivery.stored || [400, 413, 422].includes(delivery.status)) {
           const sent = new Set(batch.map((event) => event.event_id));
           saveQueue(loadMatchTelemetryQueue().filter((event) => !sent.has(event.event_id)));
           continue;

@@ -40,6 +40,8 @@ const itemsPerSet = (round) => [7, 9].includes(round) ? 2 : 3;
 const server = await createServer({
   root: resolve('web'),
   configFile: resolve('web/vite.config.js'),
+  logLevel: 'silent',
+  optimizeDeps: { noDiscovery: true },
   server: { middlewareMode: true },
 });
 try {

@@ -21,6 +21,9 @@ jobs:
     timeout-minutes: 20
     env:
       BASE_URL: /${{ github.event.repository.name }}/
+      VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+      SUPABASE_EXPORT_ENABLED: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY != '' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -41,9 +44,43 @@ jobs:
           version: 11.16.0
           run_install: false
 
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+
+      - name: Export and aggregate real test telemetry
+        if: env.VITE_SUPABASE_URL != '' && env.VITE_SUPABASE_ANON_KEY != '' && env.SUPABASE_EXPORT_ENABLED == 'true'
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          umask 077
+          export_dir="$RUNNER_TEMP/supabase-telemetry"
+          state_path="$RUNNER_TEMP/github-telemetry-state.json"
+          trap 'rm -rf -- "$export_dir" "$state_path"' EXIT
+          python data/export_supabase_telemetry.py --output-dir "$export_dir"
+          python data/build_telemetry_data.py \
+            "$export_dir/round_telemetry.sql" \
+            --state "$state_path" \
+            --initialize-state \
+            --output web/public/game-data/telemetry_data.json \
+            --matches-export "$export_dir/match_outcome_telemetry.sql" \
+            --matches-output web/public/game-data/match_outcomes.json \
+            --assignments-export "$export_dir/experiment_assignment_telemetry.sql"
+
       - name: Install web dependencies
         working-directory: web
         run: pnpm install --frozen-lockfile
+
+      - name: Check the anonymous telemetry browser flow
+        working-directory: web
+        env:
+          VITE_SUPABASE_URL: https://supabase.test
+          VITE_SUPABASE_ANON_KEY: sb_publishable_test-key
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright test --config playwright.supabase.config.js
 
       - name: Check and build the test site
         working-directory: web

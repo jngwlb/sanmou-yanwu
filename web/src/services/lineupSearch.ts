@@ -616,7 +616,7 @@ export class LineupEngine {
           s[slot] === EMPTY &&
           !used.has(card) &&
           !(carried && h[slot >> 1] === EMPTY) &&
-          (!this.legacy || this.signatures[h[slot >> 1]] !== cards[card])
+          this.signatures[h[slot >> 1]] !== cards[card]
         ) {
           s[slot] = cards[card];
           used.add(card);
@@ -645,18 +645,14 @@ export class LineupEngine {
     const initial = starts.slice();
     if (!fixed) {
       if (restarts) initial.push(...this.starts(heroes, skills, restarts, carried));
-      if (!initial.length) {
-        initial.push(carried ? carriedOnly(heroes, skills, this.legacy ? this.signatures : []) : [heroes, skills]);
-      }
+      if (!initial.length) initial.push(carried ? carriedOnly(heroes, skills, this.signatures) : [heroes, skills]);
     }
     let best: Lineup | null = null;
     for (let [h, s] of initial) {
       let value = this.value(h, s);
       for (;;) {
         const options = moves(h, s, fixed).filter(
-          (move) =>
-            !(carried && orphans(move, h, s)) &&
-            !(this.legacy && signatureConflict(move, h, s, this.signatures))
+          (move) => !(carried && orphans(move, h, s)) && !signatureConflict(move, h, s, this.signatures)
         );
         const gains = this.gains(h, s, options);
         const order = options
@@ -731,13 +727,7 @@ export class LineupEngine {
       const [heroes, skills] = spare.map((cards) =>
         cards.length ? [...cards.slice(r % cards.length), ...cards.slice(0, r % cards.length)] : cards
       );
-      return addCards(
-        ...addCards(h, s, heroes, 'hero'),
-        skills,
-        'skill',
-        true,
-        this.legacy ? this.signatures : []
-      );
+      return addCards(...addCards(h, s, heroes, 'hero'), skills, 'skill', true, this.signatures);
     });
     return this.view(
       this.search([], [], 0, {
@@ -763,29 +753,13 @@ export class LineupEngine {
     deepen: number,
     onProgress?: () => void
   ): { first: Lineup[]; deepened: Lineup[] } {
-    if (this.legacy) {
-      const base = this.search(heroes, skills, restarts);
-      const first = options.map((option) => {
-        const found = this.search([], [], 0, {
-          starts: [addCards(base.heroes, base.skills, option, kind, false, this.signatures)],
-        });
-        onProgress?.();
-        return found;
-      });
-      const deepened = first.map((found, index) => {
-        if (!deepen) return found;
-        const again =
-          kind === 'hero'
-            ? this.search([...heroes, ...options[index]], skills, deepen)
-            : this.search(heroes, [...skills, ...options[index]], deepen);
-        onProgress?.();
-        return again.score > found.score ? again : found;
-      });
-      return { first, deepened };
-    }
-    const base = this.search(heroes, skills, restarts);
+    const carried = !this.legacy;
+    const base = this.search(heroes, skills, restarts, { carried });
     const first = options.map((option) => {
-      const found = this.search([], [], 0, { starts: [addCards(base.heroes, base.skills, option, kind)] });
+      const found = this.search([], [], 0, {
+        starts: [addCards(base.heroes, base.skills, option, kind, carried, this.signatures)],
+        carried,
+      });
       onProgress?.();
       return found;
     });
@@ -793,8 +767,8 @@ export class LineupEngine {
       if (!deepen) return found;
       const again =
         kind === 'hero'
-          ? this.search([...heroes, ...options[index]], skills, deepen)
-          : this.search(heroes, [...skills, ...options[index]], deepen);
+          ? this.search([...heroes, ...options[index]], skills, deepen, { carried })
+          : this.search(heroes, [...skills, ...options[index]], deepen, { carried });
       onProgress?.();
       return again.score > found.score ? again : found;
     });
@@ -810,13 +784,10 @@ export class LineupEngine {
     deepen = 2,
     onProgress?: () => void
   ): { first: LineupView[]; deepened: LineupView[] } {
-    const names = kind === 'hero' ? this.heroes : this.skills;
     const { first, deepened } = this.pickLineups(
       this.heroIds(heroes),
       this.skillIds(skills),
-      options.map((option) =>
-        option.map((name) => (this.legacy && kind === 'hero' ? this.heroId(name) : names.id(name)))
-      ),
+      options.map((option) => option.map((name) => (kind === 'hero' ? this.heroId(name) : this.skills.id(name)))),
       kind,
       restarts,
       deepen,
@@ -835,7 +806,7 @@ export class LineupEngine {
     onProgress?: (done: number, total: number) => void
   ): SupportResult {
     const { restarts = 6, deep = 5, head = true } = options;
-    const shortlist = options.shortlist ?? 10;
+    const shortlist = options.shortlist ?? (this.legacy ? 10 : 6);
     const kind: CardKind = pick === 'hero' ? 'hero' : 'skill';
     const names = kind === 'hero' ? this.heroes : this.skills;
     const h = this.heroIds(heroes);
@@ -843,7 +814,7 @@ export class LineupEngine {
     const own = new Set(kind === 'hero' ? h : s);
     const singles = [...new Set(candidates)]
       .sort(compareNames)
-      .map((name) => (kind === 'hero' && this.legacy ? this.heroId(name) : names.id(name)))
+      .map((name) => (kind === 'hero' ? this.heroId(name) : this.skills.id(name)))
       .filter((id) => id !== EMPTY && !own.has(id));
     const scores = head
       ? this.supportScores(pick, heroes, skills, singles.map((id) => names.names[id]))
@@ -851,15 +822,12 @@ export class LineupEngine {
     const fused = scores.size > 0;
     const shortlistSize = Math.min(shortlist, singles.length);
     const pairCount = count === 1 ? 0 : (shortlistSize * (shortlistSize - 1)) / 2;
-    const total = this.legacy
-      ? singles.length + (count === 1 ? Math.min(deep, singles.length) : pairCount + Math.min(deep, pairCount) + 1)
-      : fused
-        ? singles.length + (count === 1 ? Math.min(deep, singles.length) : 1 + Math.min(deep, 1))
-        : singles.length + pairCount + Math.min(deep, count === 1 ? singles.length : pairCount);
+    let total = singles.length + (count === 1 ? Math.min(deep, singles.length) : pairCount + Math.min(deep, pairCount) + 1);
     let done = 0;
     const step = () => onProgress?.(++done, total);
 
-    const base = this.search(h, s, restarts);
+    const carried = !this.legacy;
+    const base = this.search(h, s, restarts, { carried });
     type Row = { cards: number[]; lineup: Lineup };
     const byScore = (rows: Row[]): Row[] =>
       rows
@@ -870,21 +838,23 @@ export class LineupEngine {
       byScore(
         options.map((cards) => {
           const lineup = this.search([], [], 0, {
-            starts: [addCards(base.heroes, base.skills, cards, kind, false, this.legacy ? this.signatures : [])],
+            starts: [addCards(base.heroes, base.skills, cards, kind, carried, this.signatures)],
+            carried,
           });
           step();
           return { cards, lineup };
         })
       );
+    const deepen = (row: Row): void => {
+      const again =
+        kind === 'hero'
+          ? this.search([...h, ...row.cards], s, 2, { carried })
+          : this.search(h, [...s, ...row.cards], 2, { carried });
+      if (again.score > row.lineup.score) row.lineup = again;
+      step();
+    };
     const refine = (rows: Row[]): Row[] => {
-      for (const row of rows.slice(0, deep)) {
-        const again =
-          kind === 'hero'
-            ? this.search([...h, ...row.cards], s, 2)
-            : this.search(h, [...s, ...row.cards], 2);
-        if (again.score > row.lineup.score) row.lineup = again;
-        step();
-      }
+      rows.slice(0, deep).forEach(deepen);
       return byScore(rows);
     };
     const views = (rows: Row[]): RankedCards[] =>
@@ -911,18 +881,23 @@ export class LineupEngine {
       const leaders = single.slice(0, shortlist).map((row) => row.cards[0]);
       return output(single, refine(rank([...combinations(leaders, 2)])));
     }
+    let order = single;
     if (fused && this.head) {
       const rows = count === 1 ? refine(single) : single;
       const byName = new Map(rows.map((row) => [names.names[row.cards[0]], row]));
-      const order = this.head.fuse([...byName.keys()], scores).map((name) => byName.get(name)!);
+      order = this.head.fuse([...byName.keys()], scores).map((name) => byName.get(name)!);
       if (count === 1) return output(order);
-      return output(order, refine(rank([order.slice(0, 2).map((row) => row.cards[0])])));
+    } else if (count === 1) {
+      return output(refine(single));
     }
-    if (count === 1) return output(refine(single));
-    const leaders = single.slice(0, shortlist).map((row) => row.cards[0]);
+    const leaders = order.slice(0, shortlist).map((row) => row.cards[0]);
     const pairs = rank([...combinations(leaders, 2)]);
-    const originalCards = new Set(single.slice(0, 2).map((row) => row.cards[0]));
-    const original = pairs.find((row) => row.cards.every((card) => originalCards.has(card))) ?? null;
-    return output(single, refine(pairs), original);
+    const originalCards = new Set(order.slice(0, 2).map((row) => row.cards[0]));
+    const original = pairs.find((row) => row.cards.length === originalCards.size && row.cards.every((card) => originalCards.has(card))) ?? null;
+    const refined = pairs.slice(0, deep);
+    if (original && !refined.includes(original)) refined.push(original);
+    total = singles.length + pairCount + refined.length;
+    refined.forEach(deepen);
+    return output(order, byScore(pairs), original);
   }
 }

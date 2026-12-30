@@ -5,6 +5,7 @@ import {
   getRoundType,
   TOTAL_ROUNDS,
 } from './gameLogic';
+import { postTelemetryEvents } from './telemetryTransport';
 import {
   enqueueTelemetryEvent,
   getOrCreateTelemetrySession,
@@ -13,7 +14,6 @@ import {
   startTelemetrySession,
 } from '../utils/telemetryStorage';
 
-const ENDPOINT = '/api/telemetry/rounds';
 const MAX_UPLOAD_BATCH = 8;
 const MODEL_VERSION_RE = /^[1-9]\d*:[0-9a-f]{16}$/;
 
@@ -135,24 +135,12 @@ export const flushTelemetryQueue = async (
       if (batch.length === 0) return;
 
       try {
-        const response = await fetcher(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ events: batch }),
-          keepalive: true,
-        });
-
-        let result: { ok?: boolean } | null = null;
-        try {
-          result = (await response.json()) as { ok?: boolean };
-        } catch {
-        }
-
-        if (response.ok && result?.ok === true) {
+        const delivery = await postTelemetryEvents('round_telemetry', 'rounds', batch, fetcher);
+        if (delivery.stored) {
           removeTelemetryEvents(batch.map((event) => event.event_id));
           continue;
         }
-        if ([400, 413, 422].includes(response.status)) {
+        if ([400, 413, 422].includes(delivery.status)) {
           removeTelemetryEvents(batch.map((event) => event.event_id));
           continue;
         }

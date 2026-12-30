@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const { seedGame, makeGameState, fixtureHeroes, fixtureSkills } = require('./helpers');
+const matchups = require('../public/game-data/matchups.json');
 
 test('a complete three-team support candidate is reappraised against real matchups', async ({ page }) => {
   await seedGame(page, makeGameState({
@@ -18,7 +19,7 @@ test('a complete three-team support candidate is reappraised against real matchu
   await expect(rows.first()).toContainText(/至少赢两队：\d+%/);
   await expect(rows.first()).toContainText(/三队模拟得分率：\d+% \/ \d+% \/ \d+%/);
   await expect(dialog.getByText(/条件独立近似，平局按半胜/)).toBeVisible();
-  await expect(dialog.getByText(/覆盖 48 \/ 1522 次完整比赛观察/)).toBeVisible();
+  await expect(dialog.getByText(`覆盖 ${matchups.coveredObservations} / ${matchups.observations} 次完整比赛观察`)).toBeVisible();
   await dialog.getByRole('button', { name: '将整场首选设为支援战法' }).click();
   await expect(dialog).toBeHidden();
   await expect(page.getByText('★ 支援', { exact: true })).toHaveCount(2);

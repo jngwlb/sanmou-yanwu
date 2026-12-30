@@ -2,9 +2,9 @@ import { CATALOG_VERSION, LINEUP_MODEL_VERSION } from '../data';
 import type { ExperimentAssignment } from '../types/game';
 import type { ExperimentAssignmentTelemetryEvent } from '../types/telemetry';
 import { beginTelemetrySession } from './telemetry';
+import { postTelemetryEvents } from './telemetryTransport';
 
 export const LINEUP_EXPERIMENT_ID = 'lineup-quality-v1';
-const ENDPOINT = '/api/telemetry/assignments';
 const QUEUE_KEY = 'sanmouExperimentAssignmentQueueV1';
 const MAX_UPLOAD_BATCH = 8;
 const MAX_QUEUE_SIZE = 12;
@@ -48,18 +48,13 @@ export const flushExperimentAssignmentQueue = async (
       const batch = loadQueue().slice(0, MAX_UPLOAD_BATCH);
       if (!batch.length) return;
       try {
-        const response = await fetcher(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ events: batch }),
-          keepalive: true,
-        });
-        let result: { ok?: boolean } | null = null;
-        try {
-          result = await response.json() as { ok?: boolean };
-        } catch {
-        }
-        if ((response.ok && result?.ok === true) || [400, 413, 422].includes(response.status)) {
+        const delivery = await postTelemetryEvents(
+          'experiment_assignment_telemetry',
+          'assignments',
+          batch,
+          fetcher,
+        );
+        if (delivery.stored || [400, 413, 422].includes(delivery.status)) {
           const sent = new Set(batch.map((event) => event.event_id));
           saveQueue(loadQueue().filter((event) => !sent.has(event.event_id)));
           continue;
