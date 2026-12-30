@@ -106,8 +106,10 @@ export interface RankedCards {
 
 export interface SupportResult {
   base: number;
+  baseLineup: LineupView;
   single: RankedCards[];
   pairs: RankedCards[];
+  original: RankedCards | null;
 }
 
 export interface SupportOptions {
@@ -311,10 +313,11 @@ function orphans({ hero, p, q, block }: Move, h: number[], s: number[]): boolean
   );
 }
 
-function carriedOnly(h: number[], s: number[]): State {
+function carriedOnly(h: number[], s: number[], signatures: readonly number[]): State {
   const skills = s.slice();
   for (let p = 0; p < SKILL_SLOTS; p++) {
-    if (h[p >> 1] === EMPTY && skills[p] !== EMPTY) {
+    const carrier = h[p >> 1];
+    if (skills[p] !== EMPTY && (carrier === EMPTY || signatures[carrier] === skills[p])) {
       skills.push(skills[p]);
       skills[p] = EMPTY;
     }
@@ -322,19 +325,48 @@ function carriedOnly(h: number[], s: number[]): State {
   return [h.slice(), skills];
 }
 
-function addCards(h: number[], s: number[], cards: number[], kind: CardKind, carried = false): State {
+function addCards(
+  h: number[],
+  s: number[],
+  cards: number[],
+  kind: CardKind,
+  carried = false,
+  signatures: readonly number[] = []
+): State {
   const heroes = h.slice();
   const skills = s.slice();
   const [items, slots] = kind === 'hero' ? [heroes, HERO_SLOTS] : [skills, SKILL_SLOTS];
   for (const card of cards) {
     let free = -1;
     for (let p = 0; p < slots && free < 0; p++) {
-      if (items[p] === EMPTY && !(carried && heroes[p >> 1] === EMPTY)) free = p;
+      const carrier = heroes[p >> 1];
+      if (
+        items[p] === EMPTY &&
+        !(kind === 'skill' && carried && carrier === EMPTY) &&
+        !(kind === 'skill' && signatures[carrier] === card)
+      ) free = p;
     }
     if (free >= 0) items[free] = card;
     else items.push(card);
   }
   return [heroes, skills];
+}
+
+function signatureConflict({ hero, p, q, block }: Move, h: number[], s: number[], signatures: readonly number[]): boolean {
+  if (!hero) {
+    return (
+      (s[q] !== EMPTY && signatures[h[p >> 1]] === s[q]) ||
+      (q < SKILL_SLOTS && s[p] !== EMPTY && signatures[h[q >> 1]] === s[p])
+    );
+  }
+  if (block) return false;
+  const targets = q < HERO_SLOTS ? [[p, q], [q, p]] : [[p, q]];
+  return targets.some(([target, source]) => {
+    const carrier = h[source];
+    return [s[2 * target], s[2 * target + 1]].some(
+      (skill) => skill !== EMPTY && signatures[carrier] === skill
+    );
+  });
 }
 
 function* combinations<T>(items: T[], size: number): Generator<T[]> {
@@ -361,12 +393,18 @@ export class LineupEngine {
   private readonly skills: Names;
   private teamCache = new Map<string, TeamValue>();
   private wishCache = new Map<string, Float32Array[]>();
+  private readonly signatures: number[] = [];
   private readonly head: SupportHead | null;
 
-  constructor(private readonly scorer: LineupScorer) {
+  constructor(
+    private readonly scorer: LineupScorer,
+    private readonly defaultSkill: Record<string, string> = {},
+    private readonly legacy = false
+  ) {
     this.heroes = new Names(scorer.meta.heroes);
     this.skills = new Names(scorer.meta.skills);
     this.head = scorer.meta.support ? new SupportHead(scorer, scorer.meta.support) : null;
+    for (const name of this.heroes.names) this.heroId(name);
   }
 
   supportScores(pick: SupportPick, heroes: string[], skills: string[], candidates: string[]): Map<string, number> {
@@ -384,8 +422,15 @@ export class LineupEngine {
     };
   }
 
+  private heroId(name: string): number {
+    const id = this.heroes.id(name);
+    const signature = this.defaultSkill[name];
+    this.signatures[id] = signature ? this.skills.id(signature) : EMPTY;
+    return id;
+  }
+
   private heroIds(names: string[]): number[] {
-    return [...new Set(names.map((name) => this.heroes.id(name)))].filter((id) => id !== EMPTY);
+    return [...new Set(names.map((name) => this.heroId(name)))].filter((id) => id !== EMPTY);
   }
 
   private skillIds(names: string[]): number[] {
@@ -567,7 +612,12 @@ export class LineupEngine {
       for (const index of order) {
         const slot = (index / cards.length) | 0;
         const card = index % cards.length;
-        if (s[slot] === EMPTY && !used.has(card) && !(carried && h[slot >> 1] === EMPTY)) {
+        if (
+          s[slot] === EMPTY &&
+          !used.has(card) &&
+          !(carried && h[slot >> 1] === EMPTY) &&
+          this.signatures[h[slot >> 1]] !== cards[card]
+        ) {
           s[slot] = cards[card];
           used.add(card);
         }
@@ -595,15 +645,15 @@ export class LineupEngine {
     const initial = starts.slice();
     if (!fixed) {
       if (restarts) initial.push(...this.starts(heroes, skills, restarts, carried));
-      if (!initial.length) initial.push(carried ? carriedOnly(heroes, skills) : [heroes, skills]);
+      if (!initial.length) initial.push(carried ? carriedOnly(heroes, skills, this.signatures) : [heroes, skills]);
     }
     let best: Lineup | null = null;
     for (let [h, s] of initial) {
       let value = this.value(h, s);
       for (;;) {
-        const options = carried
-          ? moves(h, s, fixed).filter((move) => !orphans(move, h, s))
-          : moves(h, s, fixed);
+        const options = moves(h, s, fixed).filter(
+          (move) => !(carried && orphans(move, h, s)) && !signatureConflict(move, h, s, this.signatures)
+        );
         const gains = this.gains(h, s, options);
         const order = options
           .map((_, index) => index)
@@ -667,7 +717,7 @@ export class LineupEngine {
     poolSkills: string[],
     restarts = 4
   ): LineupView {
-    const h = layoutHeroes.map((name) => this.heroes.id(name));
+    const h = layoutHeroes.map((name) => this.heroId(name));
     const s = layoutSkills.map((name) => this.skills.id(name));
     const spare = [
       this.heroIds(poolHeroes).filter((id) => !h.includes(id)),
@@ -677,7 +727,7 @@ export class LineupEngine {
       const [heroes, skills] = spare.map((cards) =>
         cards.length ? [...cards.slice(r % cards.length), ...cards.slice(0, r % cards.length)] : cards
       );
-      return addCards(...addCards(h, s, heroes, 'hero'), skills, 'skill', true);
+      return addCards(...addCards(h, s, heroes, 'hero'), skills, 'skill', true, this.signatures);
     });
     return this.view(
       this.search([], [], 0, {
@@ -703,9 +753,13 @@ export class LineupEngine {
     deepen: number,
     onProgress?: () => void
   ): { first: Lineup[]; deepened: Lineup[] } {
-    const base = this.search(heroes, skills, restarts);
+    const carried = !this.legacy;
+    const base = this.search(heroes, skills, restarts, { carried });
     const first = options.map((option) => {
-      const found = this.search([], [], 0, { starts: [addCards(base.heroes, base.skills, option, kind)] });
+      const found = this.search([], [], 0, {
+        starts: [addCards(base.heroes, base.skills, option, kind, carried, this.signatures)],
+        carried,
+      });
       onProgress?.();
       return found;
     });
@@ -713,8 +767,8 @@ export class LineupEngine {
       if (!deepen) return found;
       const again =
         kind === 'hero'
-          ? this.search([...heroes, ...options[index]], skills, deepen)
-          : this.search(heroes, [...skills, ...options[index]], deepen);
+          ? this.search([...heroes, ...options[index]], skills, deepen, { carried })
+          : this.search(heroes, [...skills, ...options[index]], deepen, { carried });
       onProgress?.();
       return again.score > found.score ? again : found;
     });
@@ -730,11 +784,10 @@ export class LineupEngine {
     deepen = 2,
     onProgress?: () => void
   ): { first: LineupView[]; deepened: LineupView[] } {
-    const names = kind === 'hero' ? this.heroes : this.skills;
     const { first, deepened } = this.pickLineups(
       this.heroIds(heroes),
       this.skillIds(skills),
-      options.map((option) => option.map((name) => names.id(name))),
+      options.map((option) => option.map((name) => (kind === 'hero' ? this.heroId(name) : this.skills.id(name)))),
       kind,
       restarts,
       deepen,
@@ -749,9 +802,11 @@ export class LineupEngine {
     pick: SupportPick,
     count: number,
     candidates: string[],
-    { restarts = 6, shortlist = 10, deep = 5, head = true }: SupportOptions = {},
+    options: SupportOptions = {},
     onProgress?: (done: number, total: number) => void
   ): SupportResult {
+    const { restarts = 6, deep = 5, head = true } = options;
+    const shortlist = options.shortlist ?? (this.legacy ? 10 : 6);
     const kind: CardKind = pick === 'hero' ? 'hero' : 'skill';
     const names = kind === 'hero' ? this.heroes : this.skills;
     const h = this.heroIds(heroes);
@@ -759,20 +814,20 @@ export class LineupEngine {
     const own = new Set(kind === 'hero' ? h : s);
     const singles = [...new Set(candidates)]
       .sort(compareNames)
-      .map((name) => names.id(name))
+      .map((name) => (kind === 'hero' ? this.heroId(name) : this.skills.id(name)))
       .filter((id) => id !== EMPTY && !own.has(id));
     const scores = head
       ? this.supportScores(pick, heroes, skills, singles.map((id) => names.names[id]))
       : new Map<string, number>();
     const fused = scores.size > 0;
-    const pairCount = count === 1 ? 0 : (Math.min(shortlist, singles.length) * (Math.min(shortlist, singles.length) - 1)) / 2;
-    const total = fused
-      ? singles.length + (count === 1 ? Math.min(deep, singles.length) : 1 + Math.min(deep, 1))
-      : singles.length + pairCount + Math.min(deep, count === 1 ? singles.length : pairCount);
+    const shortlistSize = Math.min(shortlist, singles.length);
+    const pairCount = count === 1 ? 0 : (shortlistSize * (shortlistSize - 1)) / 2;
+    let total = singles.length + (count === 1 ? Math.min(deep, singles.length) : pairCount + Math.min(deep, pairCount) + 1);
     let done = 0;
     const step = () => onProgress?.(++done, total);
 
-    const base = this.search(h, s, restarts);
+    const carried = !this.legacy;
+    const base = this.search(h, s, restarts, { carried });
     type Row = { cards: number[]; lineup: Lineup };
     const byScore = (rows: Row[]): Row[] =>
       rows
@@ -782,38 +837,67 @@ export class LineupEngine {
     const rank = (options: number[][]): Row[] =>
       byScore(
         options.map((cards) => {
-          const lineup = this.search([], [], 0, { starts: [addCards(base.heroes, base.skills, cards, kind)] });
+          const lineup = this.search([], [], 0, {
+            starts: [addCards(base.heroes, base.skills, cards, kind, carried, this.signatures)],
+            carried,
+          });
           step();
           return { cards, lineup };
         })
       );
+    const deepen = (row: Row): void => {
+      const again =
+        kind === 'hero'
+          ? this.search([...h, ...row.cards], s, 2, { carried })
+          : this.search(h, [...s, ...row.cards], 2, { carried });
+      if (again.score > row.lineup.score) row.lineup = again;
+      step();
+    };
     const refine = (rows: Row[]): Row[] => {
-      for (const row of rows.slice(0, deep)) {
-        const again =
-          kind === 'hero' ? this.search([...h, ...row.cards], s, 2) : this.search(h, [...s, ...row.cards], 2);
-        if (again.score > row.lineup.score) row.lineup = again;
-        step();
-      }
+      rows.slice(0, deep).forEach(deepen);
       return byScore(rows);
     };
     const views = (rows: Row[]): RankedCards[] =>
       rows.map(({ cards, lineup }) => ({ cards: cards.map((id) => names.names[id]), lineup: this.view(lineup) }));
+    const output = (single: Row[], pairs: Row[] = [], original: Row | null = null): SupportResult => ({
+      base: base.score,
+      baseLineup: this.view(base),
+      single: views(single),
+      pairs: views(pairs),
+      original: original ? views([original])[0] : null,
+    });
 
     const single = rank(singles.map((id) => [id]));
+    if (this.legacy) {
+      if (fused && this.head) {
+        const rows = count === 1 ? refine(single) : single;
+        const byName = new Map(rows.map((row) => [names.names[row.cards[0]], row]));
+        const order = this.head.fuse([...byName.keys()], scores).map((name) => byName.get(name)!);
+        if (count === 1) return output(order);
+        const pair = rank([order.slice(0, 2).map((row) => row.cards[0])]);
+        return output(order, refine(pair));
+      }
+      if (count === 1) return output(refine(single));
+      const leaders = single.slice(0, shortlist).map((row) => row.cards[0]);
+      return output(single, refine(rank([...combinations(leaders, 2)])));
+    }
+    let order = single;
     if (fused && this.head) {
       const rows = count === 1 ? refine(single) : single;
       const byName = new Map(rows.map((row) => [names.names[row.cards[0]], row]));
-      const order = this.head.fuse([...byName.keys()], scores).map((name) => byName.get(name)!);
-      if (count === 1) return { base: base.score, single: views(order), pairs: [] };
-      return {
-        base: base.score,
-        single: views(order),
-        pairs: views(refine(rank([order.slice(0, 2).map((row) => row.cards[0])]))),
-      };
+      order = this.head.fuse([...byName.keys()], scores).map((name) => byName.get(name)!);
+      if (count === 1) return output(order);
+    } else if (count === 1) {
+      return output(refine(single));
     }
-    if (count === 1) return { base: base.score, single: views(refine(single)), pairs: [] };
-    const leaders = single.slice(0, shortlist).map((row) => row.cards[0]);
+    const leaders = order.slice(0, shortlist).map((row) => row.cards[0]);
     const pairs = rank([...combinations(leaders, 2)]);
-    return { base: base.score, single: views(single), pairs: views(refine(pairs)) };
+    const originalCards = new Set(order.slice(0, 2).map((row) => row.cards[0]));
+    const original = pairs.find((row) => row.cards.length === originalCards.size && row.cards.every((card) => originalCards.has(card))) ?? null;
+    const refined = pairs.slice(0, deep);
+    if (original && !refined.includes(original)) refined.push(original);
+    total = singles.length + pairCount + refined.length;
+    refined.forEach(deepen);
+    return output(order, byScore(pairs), original);
   }
 }

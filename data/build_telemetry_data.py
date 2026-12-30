@@ -581,6 +581,7 @@ def _validate_event_fields(
         "round_number": round_number,
         "round_type": round_type,
         "model_version": model_version,
+        "catalog_version": row["catalog_version"],
         "pool_before": {
             "heroes": list(pool_heroes),
             "skills": list(pool_skills),
@@ -1944,7 +1945,14 @@ def build(
     initialize_state: bool = False,
     reset_state: bool = False,
     reset_and_fold_export: bool = False,
+    matches_export_path: Path | None = None,
+    matches_migration_path: Path | None = None,
+    matches_output_path: Path | None = None,
+    assignments_export_path: Path | None = None,
+    assignments_migration_path: Path | None = None,
 ) -> dict[str, Any]:
+    if assignments_export_path is not None and matches_export_path is None:
+        raise InvalidTelemetryError("experiment assignments require the match outcome export")
     if migration_path is None:
         migration_path = (
             Path(__file__).resolve().parent.parent
@@ -2079,6 +2087,42 @@ def build(
         validate_state_matches_artifact(state, artifact)
         write_artifact(state, state_path)
     write_artifact(artifact, output_path)
+    if matches_export_path is not None:
+        from match_outcomes import (
+            build_match_outcome_artifact,
+            load_experiment_assignments,
+            load_match_outcomes,
+        )
+
+        outcome_rounds, _ = load_events(export_path, migration_path, contract)
+        outcome_events, invalid_outcomes = load_match_outcomes(
+            matches_export_path,
+            matches_migration_path
+            or Path(__file__).resolve().parent.parent
+            / "web/migrations/0005_match_outcome_telemetry.sql",
+        )
+        assignment_events: list[dict[str, Any]] = []
+        invalid_assignments = 0
+        if assignments_export_path is not None:
+            assignment_events, invalid_assignments = load_experiment_assignments(
+                assignments_export_path,
+                assignments_migration_path
+                or Path(__file__).resolve().parent.parent
+                / "web/migrations/0006_experiment_assignment_telemetry.sql",
+            )
+        outcome_artifact = build_match_outcome_artifact(
+            outcome_rounds,
+            outcome_events,
+            invalid_outcomes,
+            assignment_events=assignment_events,
+            invalid_assignment_count=invalid_assignments,
+        )
+        write_artifact(
+            outcome_artifact,
+            matches_output_path
+            or Path(__file__).resolve().parent.parent
+            / "web/public/game-data/match_outcomes.json",
+        )
     return artifact
 
 
@@ -2105,6 +2149,31 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--output",
         type=Path,
         default=root / "web/public/game-data/telemetry_data.json",
+    )
+    parser.add_argument(
+        "--matches-export",
+        type=Path,
+        help="match_outcome_telemetry SQL export for voluntary real match results",
+    )
+    parser.add_argument(
+        "--matches-migration",
+        type=Path,
+        default=root / "web/migrations/0005_match_outcome_telemetry.sql",
+    )
+    parser.add_argument(
+        "--matches-output",
+        type=Path,
+        default=root / "web/public/game-data/match_outcomes.json",
+    )
+    parser.add_argument(
+        "--assignments-export",
+        type=Path,
+        help="experiment_assignment_telemetry SQL export for randomized whole-match groups",
+    )
+    parser.add_argument(
+        "--assignments-migration",
+        type=Path,
+        default=root / "web/migrations/0006_experiment_assignment_telemetry.sql",
     )
     parser.add_argument(
         "--state",
@@ -2154,6 +2223,11 @@ def main(argv: list[str] | None = None) -> int:
             initialize_state=args.initialize_state,
             reset_state=args.reset_state,
             reset_and_fold_export=args.reset_and_fold_export,
+            matches_export_path=args.matches_export,
+            matches_migration_path=args.matches_migration,
+            matches_output_path=args.matches_output,
+            assignments_export_path=args.assignments_export,
+            assignments_migration_path=args.assignments_migration,
         )
     except InvalidTelemetryError as exc:
         print(f"Telemetry build failed: {exc}", file=sys.stderr)

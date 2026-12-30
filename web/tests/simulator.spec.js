@@ -254,4 +254,36 @@ test.describe('simulated battles', () => {
     const theirs = page.getByRole('region', { name: '对手', exact: true });
     expect(await placedHeroes(theirs)).toEqual(heroNames(commonTeams.teams[2]));
   });
+
+  test('formation search preserves complete hero parameters and reappraises the original', async ({ page }) => {
+    const mine = commonTeams.teams[0].builds[0];
+    const theirs = commonTeams.teams[1].builds[0];
+    await page.addInitScript((stored) => {
+      localStorage.setItem('simulator', stored);
+    }, JSON.stringify({
+      version: 2,
+      mine: { formation: mine.formation, heroes: mine.heroes.map((hero) => ({ ...hero, spread: null })) },
+      theirs: { formation: theirs.formation, heroes: theirs.heroes.map((hero) => ({ ...hero, spread: null })) },
+      mode: 'one',
+    }));
+    await page.goto('/simulate');
+    await expect(page.getByText(new RegExp(`常见队伍样本：${commonTeams.date}`))).toBeVisible();
+    const first = mine.heroes[0];
+    await page.getByRole('region', { name: '我方', exact: true }).getByRole('button', { name: `我方第1位武将：${first.name}` }).click();
+    const points = page.getByRole('dialog', { name: first.name });
+    await expect(points.getByTestId('simulator-value-红度')).toHaveText(String(first.red));
+    await expect(points.getByTestId('simulator-value-自带品级')).toHaveText(String(first.grade || 0));
+    await expect(points.getByTestId('simulator-value-战法1红度')).toHaveText(String(first.skillRed?.[0] || 0));
+    await expect(points.getByTestId('simulator-value-战法2红度')).toHaveText(String(first.skillRed?.[1] || 0));
+    await points.getByRole('button', { name: '完成' }).click();
+
+    await page.getByRole('button', { name: '试阵型站位' }).click();
+    await expect(page.getByText(/已比较 48 种阵型站位，并对前 [34] 名和原方案复评/)).toBeVisible(SIMULATION);
+    await expect(page.getByText(/原方案模拟得分率 \d+%，采用方案 \d+%；这不是真实胜率/)).toBeVisible();
+    await expect(page.getByRole('region', { name: '模拟结果' }).getByText('我方胜率', { exact: true })).toBeVisible(SIMULATION);
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('simulator')));
+    expect(stored.version).toBe(3);
+    expect(stored.mine.heroes.find((hero) => hero.name === first.name).skillRed).toEqual(first.skillRed || [0, 0]);
+    expect(stored.mine.heroes.find((hero) => hero.name === first.name).grade).toBe(first.grade || 0);
+  });
 });

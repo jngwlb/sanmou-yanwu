@@ -1,3 +1,4 @@
+import { defaultSkill } from '../data';
 import { LineupScorer, type LineupModelMeta } from '../services/lineupModel';
 import { LineupEngine } from '../services/lineupSearch';
 import type {
@@ -15,19 +16,23 @@ const scope = self as unknown as {
 const MODEL_URL = '/game-data/lineup_model';
 const LINEUP_STARTS = 18;
 
-let engine: Promise<LineupEngine> | null = null;
+let engines: Promise<Record<'legacy' | 'optimized', LineupEngine>> | null = null;
 
-const loadEngine = (): Promise<LineupEngine> => {
-  engine ??= (async () => {
+const loadEngines = (): Promise<Record<'legacy' | 'optimized', LineupEngine>> => {
+  engines ??= (async () => {
     const meta = (await (await fetch(`${MODEL_URL}.json`, { cache: 'no-cache' })).json()) as LineupModelMeta;
     const weights = await fetch(`${MODEL_URL}.bin?v=${encodeURIComponent(meta.version)}`);
     if (!weights.ok) throw new Error(`lineup model weights: HTTP ${weights.status}`);
-    return new LineupEngine(new LineupScorer(meta, await weights.arrayBuffer()));
+    const scorer = new LineupScorer(meta, await weights.arrayBuffer());
+    return {
+      legacy: new LineupEngine(scorer, {}, true),
+      optimized: new LineupEngine(scorer, defaultSkill),
+    };
   })();
-  engine.catch(() => {
-    engine = null;
+  engines.catch(() => {
+    engines = null;
   });
-  return engine;
+  return engines;
 };
 
 type Run = {
@@ -66,6 +71,32 @@ const run: Run = {
       ),
     };
   },
+  future: (lineup, { heroes, skills, options, kind, currentScores, scenarios, rounds }, progress) => {
+    const totals = options.map(() => 0);
+    scenarios.forEach((scenario, scenarioIndex) => {
+      const found = lineup.pick(
+        [...heroes, ...scenario.heroes],
+        [...skills, ...scenario.skills],
+        options,
+        kind,
+        1,
+        0
+      );
+      found.first.forEach((option, index) => {
+        totals[index] += option.score;
+      });
+      progress(scenarioIndex + 1, scenarios.length);
+    });
+    return {
+      scenarioCount: scenarios.length,
+      rounds,
+      options: options.map((_, index) => ({
+        set_index: index,
+        futureMean: totals[index] / scenarios.length,
+        delta: totals[index] / scenarios.length - currentScores[index],
+      })),
+    };
+  },
   support: (lineup, { heroes, skills, pick, count, candidates }, progress) => {
     const known = lineup.unknown(pick === 'hero' ? candidates : [], pick === 'hero' ? [] : candidates);
     const unseen = new Set(pick === 'hero' ? known.heroes : known.skills);
@@ -101,7 +132,8 @@ const drain = async (): Promise<void> => {
         input: unknown,
         progress: (done: number, total: number) => void
       ) => unknown;
-      const output = handler(await loadEngine(), request.input, (done, total) =>
+      const loaded = await loadEngines();
+      const output = handler(loaded[request.variant ?? 'optimized'], request.input, (done, total) =>
         scope.postMessage({ id, progress: Math.min(done / total, 1) })
       );
       scope.postMessage({ id, output });

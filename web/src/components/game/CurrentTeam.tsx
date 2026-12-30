@@ -4,11 +4,15 @@ import EditIcon from '@mui/icons-material/Edit';
 import CheckIcon from '@mui/icons-material/Check';
 import CardList from '../common/CardList';
 import CardSearch from '../common/CardSearch';
-import { SupportCandidateRow, SupportProgress } from './SupportRanking';
+import { SupportCandidateRow, SupportPairDetails, SupportProgress } from './SupportRanking';
+import SupportMatchReview from './SupportMatchReview';
+import MatchOutcomeForm from './MatchOutcomeForm';
 import { SUPPORT_LIST_LENGTH, useSupportRequest, type SupportRequest } from '../../hooks/useSupportRequest';
 import { useGame } from '../../context/GameContext';
 import type { HeroMeta, SkillMeta } from '../../types/game';
 import { teamBuilderInteractionPolicy } from '../../theme/teamBuilderInteractions';
+import { lineupToMatchTeams, matchCandidates } from '../../services/matchSimulation';
+import type { SimTeam } from '../../services/simulatorProtocol';
 
 const EMPTY_SUPPORT_SKILLS: string[] = [];
 interface CurrentTeamProps {
@@ -31,6 +35,10 @@ interface CurrentTeamProps {
 const CurrentTeam = ({ heroes, skills, availableHeroes, heroMetadata = null, skillMetadata = null, availableSkills, onUpdateTeam, editable = true, supportHero = null, supportSkills = EMPTY_SUPPORT_SKILLS, extraSupportSkills = EMPTY_SUPPORT_SKILLS, allocatedHeroes, allocatedSkills, wrapCard }: CurrentTeamProps) => {
   const { state, dispatch } = useGame();
   const { selectedSeason } = state;
+  const completedRound = (state.gameState?.round_number ?? 1) - 1;
+  const outcomeStage = completedRound === 6 || completedRound === 8 || completedRound === 10
+    ? completedRound
+    : null;
   const seasonHeroMetadata = heroMetadata ?? state.heroMetadata;
   const seasonSkillMetadata = skillMetadata ?? state.skillMetadata;
   const [editMode, setEditMode] = useState(false);
@@ -140,7 +148,11 @@ const CurrentTeam = ({ heroes, skills, availableHeroes, heroMetadata = null, ski
     setEditedSkills(editedSkills.filter(s => s !== skill));
   };
 
-  const supportRequest = useSupportRequest(allHeroesForSupport, allSkillsForSupport);
+  const supportRequest = useSupportRequest(
+    allHeroesForSupport,
+    allSkillsForSupport,
+    state.gameState?.experiment?.experiment_group ?? 'optimized'
+  );
 
   const handleRecommendHero = () => {
     if (unchosenSupportHeroes.length === 0) return;
@@ -200,6 +212,11 @@ const CurrentTeam = ({ heroes, skills, availableHeroes, heroMetadata = null, ski
   const handleRemoveSupportSkill = (skill: string) => {
     dispatch({ type: 'REMOVE_SUPPORT_SKILL', skill });
   };
+
+  const reviewCandidates = matchCandidates(skillRec?.result?.original ?? null, skillRec?.result?.pairs ?? []);
+  const reviewTeams = reviewCandidates
+    .map((candidate) => lineupToMatchTeams(candidate.lineup, supportHero, allSupportSkills))
+    .filter((teams): teams is SimTeam[] => teams !== null);
 
   const canEdit = Boolean(editable && availableHeroes && availableSkills && onUpdateTeam);
 
@@ -438,6 +455,51 @@ const CurrentTeam = ({ heroes, skills, availableHeroes, heroMetadata = null, ski
           </Box>
           {!skillRec?.result ? (
             skillRec && <SupportProgress request={skillRec} label="候选战法" />
+          ) : openSupportSkillSlots === 2 && skillRec.result.pairs.length > 0 ? (
+            <>
+              <Alert severity="success" sx={{ mb: 1.5 }}>
+                推荐组合：{skillRec.result.recommended.map((skill) => (
+                  <Chip key={skill} label={skill} color="secondary" size="small" sx={{ ml: 0.5 }} />
+                ))}
+              </Alert>
+              <Typography component="div" variant="caption" color="text.secondary" sx={{ mb: 0.5 }}>
+                {state.gameState?.experiment?.experiment_group === 'legacy'
+                  ? '比较融合排序前两张的组合并加深复评'
+                  : '前 6 张组成 15 对，逐对完整排阵；领先组合和原融合前两张组合已加深复评'}
+              </Typography>
+              {skillRec.result.original && (
+                <Typography component="div" variant="caption" color="text.secondary" sx={{ mb: 0.5 }}>
+                  原融合前两张：{skillRec.result.original.cards.join('、')}
+                </Typography>
+              )}
+              <Box component="ul" aria-label="候选战法组合" sx={{ m: 0, p: 0 }}>
+                {skillRec.result.pairs.map((candidate) => (
+                  <SupportCandidateRow
+                    key={candidate.cards.join('+')}
+                    name={candidate.cards.join(' + ')}
+                    gain={candidate.lineup.score - skillRec.result!.base}
+                    selected={candidate.cards.every((skill) => selectedRecSkills.includes(skill))}
+                    onClick={() => setSelectedRecSkills(candidate.cards)}
+                  />
+                ))}
+              </Box>
+              {(() => {
+                const selected = skillRec.result!.pairs.find((candidate) =>
+                  candidate.cards.length === selectedRecSkills.length && candidate.cards.every((skill) => selectedRecSkills.includes(skill))
+                );
+                return selected ? <SupportPairDetails candidate={selected} baseLineup={skillRec.result!.baseLineup} /> : null;
+              })()}
+              {state.gameState?.experiment?.experiment_group !== 'legacy' && (
+                <SupportMatchReview
+                  candidates={reviewCandidates}
+                  teams={reviewTeams}
+                  onAdopt={(cards) => {
+                    dispatch({ type: 'SET_SUPPORT_SKILLS', skills: cards });
+                    closeSupportDialogs();
+                  }}
+                />
+              )}
+            </>
           ) : skillRec.result.single.length > 0 ? (
             <>
               <Alert severity="success" sx={{ mb: 1.5 }}>
@@ -478,6 +540,7 @@ const CurrentTeam = ({ heroes, skills, availableHeroes, heroMetadata = null, ski
           </Button>
         </DialogActions>
       </Dialog>
+      {outcomeStage && <MatchOutcomeForm stage={outcomeStage} />}
     </Box>
   );
 };

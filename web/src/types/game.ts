@@ -3,6 +3,13 @@ import type { UnknownCards } from '../services/lineupProtocol';
 import type { TeamView } from '../services/lineupSearch';
 import type { PreferencePrediction } from './telemetryData';
 
+export type ExperimentGroup = 'legacy' | 'optimized';
+
+export interface ExperimentAssignment {
+  experiment_id: string;
+  experiment_group: ExperimentGroup;
+}
+
 export type RoundType = 'hero' | 'skill';
 
 export type SetName = 'set1' | 'set2' | 'set3';
@@ -35,6 +42,8 @@ export interface GameState {
   round7_interstitial_dismissed?: boolean;
   round9_interstitial_dismissed?: boolean;
   stratagems?: StratagemRecord[];
+  experiment?: ExperimentAssignment;
+  telemetry_session_id?: string;
 }
 
 export interface HeroMeta {
@@ -95,7 +104,13 @@ export interface ReducerState {
 }
 
 export type GameAction =
-  | { type: 'START_GAME'; heroes: string[]; skills: string[] }
+  | {
+      type: 'START_GAME';
+      heroes: string[];
+      skills: string[];
+      experiment?: ExperimentAssignment;
+      telemetrySessionId?: string;
+    }
   | { type: 'RESTORE_PROGRESS'; payload: { gameState: GameState; currentRoundInputs?: CurrentRoundInputs } }
   | { type: 'UPDATE_ROUND_INPUT'; setName: SetName; items: string[] }
   | { type: 'SET_RECOMMENDATION'; recommendation: Recommendation; rosterRevision: number }

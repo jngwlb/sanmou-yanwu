@@ -25,7 +25,13 @@ import {
   type SetupTeam,
   type SimulatorSetup,
 } from '../services/simulatorSetup';
-import type { BattleReportView, PairResult, SimTeam } from '../services/simulatorProtocol';
+import type {
+  BattleReportView,
+  FormationSearchResult,
+  PairResult,
+  SimTeam,
+  SkillNotes,
+} from '../services/simulatorProtocol';
 import { storage } from '../utils/storage';
 
 const FORMATIONS = formationList().map(({ name, positions }) => ({ name, positions }));
@@ -37,17 +43,29 @@ const COMMON_HEROES = commonTeams.teams.map((team) => team.builds[0].heroes);
 const COMMON_BUILDS: SimTeam[][] = commonTeams.teams.map((team) =>
   team.builds.map((build) => toSimTeam(teamFromBuild(build.formation, build.heroes)))
 );
+const EMPTY_NOTES: SkillNotes = { none: [], generic: [] };
 
 type View =
   | { kind: 'setup' }
   | { kind: 'pair'; result: PairResult | null; mine: SimTeam; theirs: SimTeam }
-  | { kind: 'all'; rates: (number | null)[]; average: number | null; done: number; mine: SimTeam };
+  | {
+      kind: 'all';
+      rates: (number | null)[];
+      average: number | null;
+      done: number;
+      mine: SimTeam;
+      notes: SkillNotes;
+    };
 
 const Simulator = () => {
   const [setup, setSetup] = useState<SimulatorSetup>(emptySetup);
   const [restored, setRestored] = useState(false);
   const [view, setView] = useState<View>({ kind: 'setup' });
   const [error, setError] = useState<string | null>(null);
+  const [formationTrial, setFormationTrial] = useState<{
+    progress: number;
+    result: FormationSearchResult | null;
+  } | null>(null);
   const [picking, setPicking] = useState(false);
   const [sample, setSample] = useState<{ open: boolean; seed: number; log: BattleReportView | null }>({
     open: false,
@@ -82,9 +100,10 @@ const Simulator = () => {
     setView({ kind: 'setup' });
   };
 
-  const runPair = (mine: SimTeam, theirs: SimTeam) => {
+  const runPair = (mine: SimTeam, theirs: SimTeam, formation: FormationSearchResult | null = null) => {
     const run = ++runRef.current;
     setError(null);
+    setFormationTrial(formation ? { progress: 1, result: formation } : null);
     setSample({ open: false, seed: 1, log: null });
     setView({ kind: 'pair', result: null, mine, theirs });
     runSimulator('pair', { mine, theirs }).then((result) => {
@@ -96,7 +115,7 @@ const Simulator = () => {
     const run = ++runRef.current;
     setError(null);
     const empty = COMMON_BUILDS.map(() => null);
-    setView({ kind: 'all', rates: empty, average: null, done: 0, mine });
+    setView({ kind: 'all', rates: empty, average: null, done: 0, mine, notes: EMPTY_NOTES });
     runSimulator('all', { mine, teams: COMMON_BUILDS }, (done, _total, team) => {
       if (run !== runRef.current || !team) return;
       setView((current) => {
@@ -113,15 +132,44 @@ const Simulator = () => {
         average: result.average,
         done: result.teams.length,
         mine,
+        notes: result.notes,
       });
     }, fail(run));
   };
 
   const start = () => {
     if (!ready) return;
+    setFormationTrial(null);
     const mine = toSimTeam(setup.mine);
     if (setup.mode === 'all') runAll(mine);
     else runPair(mine, toSimTeam(setup.theirs));
+  };
+
+  const tryFormations = () => {
+    if (!ready || setup.mode !== 'one' || formationTrial?.result === null) return;
+    const mine = toSimTeam(setup.mine);
+    const theirs = toSimTeam(setup.theirs);
+    const original = setup.mine;
+    const run = ++runRef.current;
+    setError(null);
+    setFormationTrial({ progress: 0, result: null });
+    runSimulator('formations', { mine, theirs }, (done, total) => {
+      if (run === runRef.current) setFormationTrial({ progress: done / Math.max(1, total), result: null });
+    }).then((result) => {
+      if (run !== runRef.current) return;
+      const heroes = result.mine.heroes.map((placed) => original.heroes.find((hero) => hero.name === placed.name));
+      if (heroes.some((hero) => !hero)) {
+        setError('阵型试算结果与当前阵容不一致，请重试');
+        setFormationTrial(null);
+        return;
+      }
+      update({ mine: { formation: result.mine.formation, heroes: heroes as SetupHero[] } });
+      runPair(result.mine, theirs, result);
+    }, (failure: Error) => {
+      if (run !== runRef.current) return;
+      setFormationTrial(null);
+      setError(failure.message);
+    });
   };
 
   const commonTeam = (index: number): SetupTeam => {
@@ -245,6 +293,21 @@ const Simulator = () => {
               </Typography>
             </Box>
           )}
+          <Typography variant="caption" component="p" color="text.secondary" sx={{ mb: 1.5 }}>
+            常见队伍样本：{commonTeams.date}，使用样本中的实际阵型和站位。支援武将按 5 红假设带入，可点击武将调整红度、自带品级和战法红度。未完整建模的战法不生效，并会在结果中列明。
+          </Typography>
+          {setup.mode === 'one' && (
+            <Button
+              variant="outlined"
+              size="large"
+              fullWidth
+              onClick={tryFormations}
+              disabled={!ready || (formationTrial !== null && formationTrial.result === null)}
+              sx={{ mb: 1 }}
+            >
+              {formationTrial?.result === null ? `正在试阵型站位 ${Math.round(formationTrial.progress * 100)}%` : '试阵型站位'}
+            </Button>
+          )}
           <Button variant="contained" size="large" fullWidth onClick={start} disabled={!ready}>
             开始模拟
           </Button>
@@ -253,7 +316,14 @@ const Simulator = () => {
 
       {view.kind === 'pair' &&
         (view.result ? (
-          <PairResultView result={view.result} onSample={() => showSample(sample.seed)} onBack={back} />
+          <>
+            {formationTrial?.result && (
+              <Alert severity="info" sx={{ mb: 1.5 }}>
+                已比较 {formationTrial.result.tested} 种阵型站位，并对前 {formationTrial.result.refined} 名和原方案复评。原方案模拟得分率 {Math.round(formationTrial.result.originalWinRate * 100)}%，采用方案 {Math.round(formationTrial.result.bestWinRate * 100)}%；这不是真实胜率。
+              </Alert>
+            )}
+            <PairResultView result={view.result} onSample={() => showSample(sample.seed)} onBack={back} />
+          </>
         ) : (
           <GameLoadingPanel label="正在模拟" detail="正在打 400 场…" variant="panel" />
         ))}
@@ -272,6 +342,7 @@ const Simulator = () => {
           <AllResultView
             rows={COMMON_NAMES.map((names, index): TeamRow => ({ names, winRate: view.rates[index] }))}
             average={view.average}
+            notes={view.notes}
             onPick={pickRow}
             onBack={back}
           />

@@ -16,12 +16,12 @@ SKILLS = {
 }
 
 
-def hero(name: str, first: str, second: str, red: int = 0) -> dict:
+def hero(name: str, first: str, second: str, red: int = 0, skill_red: list[int] | None = None) -> dict:
     return {
         "name": name,
         "skills": [SKILLS[name], first, second],
         "red": red,
-        "skillRed": [0, 0, 0],
+        "skillRed": skill_red or [0, 0, 0],
         "support": red > 0,
         "supportSkills": [],
     }
@@ -60,7 +60,7 @@ def battle(
 
 def south(red: int = 0, skill: str = "锐不可当") -> list[dict]:
     return [
-        hero("祝融", "威名显赫", skill, red),
+        hero("祝融", "威名显赫", skill, red, [3, 2, 1] if red else None),
         hero("孟获", "合聚群雄", "避其锐气"),
         hero("袁绍", "胜敌益强", "及锋而试"),
     ]
@@ -156,9 +156,9 @@ def test_every_knockout_date_and_stage_is_ranked_by_player_entries_and_builds_ne
     assert southern[0] == {
         "formation": "方圆阵",
         "heroes": [
-            {"name": "祝融", "skills": ["威名显赫", "十面埋伏"], "red": 5},
-            {"name": "孟获", "skills": ["合聚群雄", "避其锐气"], "red": 0},
-            {"name": "袁绍", "skills": ["胜敌益强", "及锋而试"], "red": 0},
+            {"name": "祝融", "skills": ["威名显赫", "十面埋伏"], "red": 5, "skillRed": [2, 1], "grade": 3},
+            {"name": "孟获", "skills": ["合聚群雄", "避其锐气"], "red": 0, "skillRed": [0, 0], "grade": 0},
+            {"name": "袁绍", "skills": ["胜敌益强", "及锋而试"], "red": 0, "skillRed": [0, 0], "grade": 0},
         ],
     }
     assert all("未知战法" not in hero["skills"] for build in southern for hero in build["heroes"])

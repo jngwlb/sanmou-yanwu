@@ -13,6 +13,8 @@ const LINEUP_MODEL_MODULE_ID = 'virtual:lineup-model';
 const RESOLVED_LINEUP_MODEL_MODULE_ID = `\0${LINEUP_MODEL_MODULE_ID}`;
 const COMMON_TEAMS_MODULE_ID = 'virtual:common-teams';
 const RESOLVED_COMMON_TEAMS_MODULE_ID = `\0${COMMON_TEAMS_MODULE_ID}`;
+const MATCHUPS_MODULE_ID = 'virtual:matchups';
+const RESOLVED_MATCHUPS_MODULE_ID = `\0${MATCHUPS_MODULE_ID}`;
 const GAME_ASSETS_MODULE_ID = 'virtual:game-assets-manifest';
 const RESOLVED_GAME_ASSETS_MODULE_ID = `\0${GAME_ASSETS_MODULE_ID}`;
 const DATABASE_PATH = fileURLToPath(
@@ -23,6 +25,9 @@ const LINEUP_MODEL_PATH = fileURLToPath(
 );
 const COMMON_TEAMS_PATH = fileURLToPath(
   new URL('./public/game-data/common_teams.json', import.meta.url)
+);
+const MATCHUPS_PATH = fileURLToPath(
+  new URL('./public/game-data/matchups.json', import.meta.url)
 );
 const WEB_ROOT = fileURLToPath(new URL('.', import.meta.url));
 const SIM_ROOT = fileURLToPath(new URL('../sim', import.meta.url));
@@ -39,8 +44,13 @@ const gameDatabase = () => ({
     if (id === LINEUP_MODEL_MODULE_ID) return RESOLVED_LINEUP_MODEL_MODULE_ID;
     if (id === GAME_ASSETS_MODULE_ID) return RESOLVED_GAME_ASSETS_MODULE_ID;
     if (id === COMMON_TEAMS_MODULE_ID) return RESOLVED_COMMON_TEAMS_MODULE_ID;
+    if (id === MATCHUPS_MODULE_ID) return RESOLVED_MATCHUPS_MODULE_ID;
   },
   load(id) {
+    if (id === RESOLVED_MATCHUPS_MODULE_ID) {
+      this.addWatchFile(MATCHUPS_PATH);
+      return `export default ${readFileSync(MATCHUPS_PATH, 'utf8')};`;
+    }
     if (id === RESOLVED_COMMON_TEAMS_MODULE_ID) {
       this.addWatchFile(COMMON_TEAMS_PATH);
       return `export default ${readFileSync(COMMON_TEAMS_PATH, 'utf8')};`;

@@ -19,6 +19,22 @@ declare module 'virtual:lineup-model' {
   export default model;
 }
 
+declare module 'virtual:matchups' {
+  type MatchupBuild = {
+    formation: string;
+    heroes: { name: string; skills: string[]; red: number; skillRed?: [number, number]; grade?: number }[];
+  };
+  const matchups: {
+    date: string;
+    completeMatches: number;
+    observations: number;
+    combinations: number;
+    coveredObservations: number;
+    matchups: { weight: number; sides: [MatchupBuild[], MatchupBuild[]] }[];
+  };
+  export default matchups;
+}
+
 declare module 'virtual:game-assets-manifest' {
   const manifest: unknown;
   export default manifest;
@@ -29,7 +45,10 @@ declare module 'virtual:common-teams' {
     date: string;
     teams: {
       players: number;
-      builds: { formation: string; heroes: { name: string; skills: string[]; red: number }[] }[];
+      builds: {
+        formation: string;
+        heroes: { name: string; skills: string[]; red: number; skillRed?: [number, number]; grade?: number }[];
+      }[];
     }[];
   };
   export default commonTeams;

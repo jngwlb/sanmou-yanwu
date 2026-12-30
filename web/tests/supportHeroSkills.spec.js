@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const database = require('../public/game-data/database.json');
-const { seedGame, makeGameState, fixtureHeroes, fixtureSkills } = require('./helpers');
+const { seedGame, makeGameState, fixtureHeroes, fixtureSkills, forceExperimentGroup } = require('./helpers');
 
 const orangeHeroes = Object.keys(database.heroes || {}).sort();
 
@@ -93,6 +93,10 @@ async function setupGameAndCompleteRound1(page) {
 }
 
 test.describe('Support Hero & Skills', () => {
+  test.beforeEach(async ({ page }) => {
+    await forceExperimentGroup(page, 'optimized');
+  });
+
   test('can set a support hero via dialog and button disappears', async ({ page }) => {
     await setupGameAndCompleteRound1(page);
 
@@ -133,7 +137,12 @@ test.describe('Support Hero & Skills', () => {
     const dialog = page.getByRole('dialog');
 
     await expect(dialog.getByText(/本次已选 2\/2 个战法/)).toBeVisible({ timeout: 60000 });
-    await expect(dialog.getByText('分数是单独带上后阵容评分的变化，排序还参考了高手实际选的支援')).toBeVisible();
+    await expect(dialog.getByText(/前 6 张组成 15 对，逐对完整排阵/)).toBeVisible();
+    await expect(dialog.getByRole('list', { name: '候选战法组合' }).getByTestId('support-candidate')).toHaveCount(15);
+    await expect(dialog.getByText(/^原融合前两张：/)).toBeVisible();
+    await expect(dialog.getByTestId('support-card-location')).toHaveCount(2);
+    await expect(dialog.getByTestId('support-team-strength')).toHaveCount(3);
+    await expect(dialog.getByText(/^换下战法：/)).toBeVisible();
 
     const preSelectedChips = dialog.locator('.MuiChip-deleteIcon');
     while (await preSelectedChips.count() > 0) {

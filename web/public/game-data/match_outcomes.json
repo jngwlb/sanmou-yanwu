@@ -1,0 +1,20 @@
+{
+  "schema": {
+    "version": 1,
+    "source_event_schema_version": 1
+  },
+  "summary": {
+    "eligible_session_count": 0,
+    "submission_count": 0,
+    "invalid_event_count": 0,
+    "known_match_count": 0
+  },
+  "minimum_comparison_support": 10,
+  "rows": [],
+  "experiments": {
+    "minimum_comparison_support": 10,
+    "assignment_count": 0,
+    "invalid_event_count": 0,
+    "rows": []
+  }
+}

@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const database = require('../public/game-data/database.json');
 const lineupModel = require('../public/game-data/lineup_model.json');
+const { forceExperimentGroup } = require('./helpers');
 
 const heroEntries = Object.entries(database.heroes || {});
 const skillEntries = Object.entries(database.skills || {});
@@ -84,11 +85,14 @@ async function capture(page, testInfo, name) {
   await testInfo.attach(name, { path, contentType: 'image/png' });
 }
 
-async function expectCandidateNames(dialog, eligible, known) {
+async function expectCandidateNames(dialog, eligible, known, pairs = false) {
   const ranked = eligible.filter((name) => known.includes(name));
   const names = dialog.getByRole('list').getByTestId('support-candidate');
-  await expect(names).toHaveCount(Math.min(10, ranked.length), { timeout: 60000 });
-  for (const name of await names.allTextContents()) expect(ranked).toContain(name);
+  const pairCount = Math.min(6, ranked.length) * (Math.min(6, ranked.length) - 1) / 2;
+  await expect(names).toHaveCount(pairs ? pairCount : Math.min(10, ranked.length), { timeout: 60000 });
+  for (const text of await names.allTextContents()) {
+    for (const name of pairs ? text.split(' + ') : [text]) expect(ranked).toContain(name);
+  }
 }
 
 async function checkSupportSkills(page, season, testInfo) {
@@ -100,7 +104,7 @@ async function checkSupportSkills(page, season, testInfo) {
   const dialog = page.getByRole('dialog', { name: '推荐支援战法' });
   await expectCandidateNames(dialog, regularSkillEntries
     .filter(([name, skill]) => skill.season <= season && !setupSkills.includes(name))
-    .map(([name]) => name), lineupModel.skills);
+    .map(([name]) => name), lineupModel.skills, true);
   await dialog.getByLabel('搜索战法...').fill(futureSkill);
   await expect(page.getByText('无匹配结果')).toBeVisible();
   await capture(page, testInfo, `S${season}-blocks-S${database.skills[futureSkill].season}-tactic-${futureSkill}`);
@@ -109,6 +113,9 @@ async function checkSupportSkills(page, season, testInfo) {
 
 test.describe('Season selection', () => {
   test.use({ viewport: { width: 1440, height: 1000 } });
+  test.beforeEach(async ({ page }) => {
+    await forceExperimentGroup(page, 'optimized');
+  });
   test('defaults to the latest database season and remembers changes', async ({
     page,
   }) => {

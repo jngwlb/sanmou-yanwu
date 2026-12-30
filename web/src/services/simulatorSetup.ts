@@ -13,6 +13,9 @@ export interface SetupHero {
   name: string | null;
   skills: [string | null, string | null];
   red: number;
+  skillRed: [number, number];
+  grade: number;
+  redAssumed: boolean;
   spread: number[] | null;
 }
 
@@ -33,7 +36,15 @@ export interface CardNames {
   skills: Record<string, unknown>;
 }
 
-const emptyHero = (): SetupHero => ({ name: null, skills: [null, null], red: 0, spread: null });
+const emptyHero = (): SetupHero => ({
+  name: null,
+  skills: [null, null],
+  red: 0,
+  skillRed: [0, 0],
+  grade: 0,
+  redAssumed: false,
+  spread: null,
+});
 
 export const emptyTeam = (): SetupTeam => ({
   formation: DEFAULT_FORMATION,
@@ -68,7 +79,7 @@ const settle = (hero: SetupHero, spread: number[], usual: number): SetupHero => 
 export function withRed(hero: SetupHero, red: number, usual: number): SetupHero {
   const next = Math.min(MAX_RED, Math.max(0, red));
   if (next === hero.red) return hero;
-  if (!hero.spread) return { ...hero, red: next };
+  if (!hero.spread) return { ...hero, red: next, redAssumed: false };
   const spread = [...hero.spread];
   let excess = sum(spread) - totalPoints(next);
   while (excess > 0) {
@@ -77,7 +88,7 @@ export function withRed(hero: SetupHero, red: number, usual: number): SetupHero 
     spread[most] -= taken;
     excess -= taken;
   }
-  return settle({ ...hero, red: next }, spread, usual);
+  return settle({ ...hero, red: next, redAssumed: false }, spread, usual);
 }
 
 export function stepStat(hero: SetupHero, stat: number, delta: 1 | -1, usual: number): SetupHero {
@@ -91,6 +102,19 @@ export function stepStat(hero: SetupHero, stat: number, delta: 1 | -1, usual: nu
 export const washPoints = (hero: SetupHero): SetupHero => ({ ...hero, spread: STAT_KEYS.map(() => 0) });
 
 export const recommendPoints = (hero: SetupHero): SetupHero => ({ ...hero, spread: null });
+
+const level = (value: unknown): number =>
+  typeof value === 'number' && Number.isInteger(value) ? Math.min(MAX_RED, Math.max(0, value)) : 0;
+
+const skillLevels = (value: unknown): [number, number] =>
+  Array.isArray(value) ? [level(value[0]), level(value[1])] : [0, 0];
+
+export const withGrade = (hero: SetupHero, grade: number): SetupHero => ({ ...hero, grade: level(grade) });
+
+export const withSkillRed = (hero: SetupHero, slot: 0 | 1, red: number): SetupHero => ({
+  ...hero,
+  skillRed: hero.skillRed.map((value, index) => (index === slot ? level(red) : value)) as [number, number],
+});
 
 const readSpread = (hero: Record<string, unknown>, red: number): number[] | null => {
   if (Array.isArray(hero.spread)) {
@@ -116,7 +140,10 @@ export function normalizeTeam(raw: unknown, cards: CardNames, formations: readon
     const hero = heroes[slot];
     if (!isRecord(hero)) continue;
     const target = team.heroes[slot];
-    if (typeof hero.red === 'number' && Number.isInteger(hero.red)) target.red = Math.min(MAX_RED, Math.max(0, hero.red));
+    target.red = level(hero.red);
+    target.skillRed = skillLevels(hero.skillRed);
+    target.grade = level(hero.grade);
+    target.redAssumed = hero.redAssumed === true;
     target.spread = readSpread(hero, target.red);
     const name = typeof hero.name === 'string' ? hero.name : null;
     if (!name || !cards.heroes[name] || usedHeroes.has(name)) continue;
@@ -134,7 +161,7 @@ export function normalizeTeam(raw: unknown, cards: CardNames, formations: readon
 }
 
 export function parseSetup(raw: unknown, cards: CardNames, formations: readonly string[]): SimulatorSetup {
-  if (!isRecord(raw) || (raw.version !== 1 && raw.version !== SIMULATOR_STORAGE_VERSION)) return emptySetup();
+  if (!isRecord(raw) || ![1, 2, SIMULATOR_STORAGE_VERSION].includes(Number(raw.version))) return emptySetup();
   return {
     version: SIMULATOR_STORAGE_VERSION,
     mine: normalizeTeam(raw.mine, cards, formations),
@@ -151,6 +178,8 @@ export const toSimTeam = (team: SetupTeam): SimTeam => ({
     name: hero.name ?? '',
     skills: hero.skills.filter((skill): skill is string => Boolean(skill)),
     red: hero.red,
+    skillRed: hero.skillRed,
+    grade: hero.grade,
     spread: hero.spread,
   })),
 });
@@ -160,7 +189,15 @@ export const teamFromBuild = (formation: string, heroes: PlacedHero[]): SetupTea
   heroes: Array.from({ length: TEAM_SIZE }, (_, slot) => {
     const hero = heroes[slot];
     return hero
-      ? { name: hero.name, skills: [hero.skills[0] ?? null, hero.skills[1] ?? null], red: hero.red ?? 0, spread: null }
+      ? {
+          name: hero.name,
+          skills: [hero.skills[0] ?? null, hero.skills[1] ?? null],
+          red: hero.red ?? 0,
+          skillRed: hero.skillRed ?? [0, 0],
+          grade: hero.grade ?? 0,
+          redAssumed: hero.redAssumed ?? false,
+          spread: null,
+        }
       : emptyHero();
   }),
 });

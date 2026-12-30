@@ -25,6 +25,16 @@ const handle = async (request: SimulatorRequest): Promise<unknown> => {
   const engine = await loadSimulator();
   if (request.task === 'pair') return engine.pair(request.input.mine, request.input.theirs);
   if (request.task === 'report') return engine.report(request.input.mine, request.input.theirs, request.input.seed);
+  if (request.task === 'formations') {
+    return engine.formations(request.input.mine, request.input.theirs, (done, total) =>
+      scope.postMessage({ id: request.id, progress: { done, total } })
+    );
+  }
+  if (request.task === 'match') {
+    return engine.match(request.input.candidates, request.input.opponents, (done, total) =>
+      scope.postMessage({ id: request.id, progress: { done, total } })
+    );
+  }
   const total = request.input.teams.length;
   scope.postMessage({ id: request.id, progress: { done: 0, total } });
   return engine.all(request.input.mine, request.input.teams, (team, done) =>

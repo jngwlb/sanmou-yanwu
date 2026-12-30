@@ -1,0 +1,6561 @@
+{
+ "date": "2026-12-19",
+ "completeMatches": 1522,
+ "observations": 1522,
+ "combinations": 866,
+ "coveredObservations": 48,
+ "matchups": [
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "十面埋伏",
+         "诱敌深入"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "田丰",
+        "skills": [
+         "料事如神",
+         "青囊急救"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宁",
+        "skills": [
+         "明其虚实",
+         "出其不意"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "方圆阵",
+      "heroes": [
+       {
+        "name": "钟会",
+        "skills": [
+         "蹈锋饮血",
+         "践墨随敌"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "荀彧",
+        "skills": [
+         "折冲御侮",
+         "惩前毖后"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "王异",
+        "skills": [
+         "运智铺谋",
+         "谋而后动"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 2
+       }
+      ]
+     },
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "朱儁",
+        "skills": [
+         "避其锐气",
+         "暗渡阴平"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "洗筋伐髓",
+         "刚烈"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁术",
+        "skills": [
+         "蓄势待发",
+         "忘私相助"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "孟获",
+        "skills": [
+         "刚烈",
+         "久砺成锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "胜敌益强",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "南华老仙",
+        "skills": [
+         "运筹帷幄",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "朱儁",
+        "skills": [
+         "料事如神",
+         "五雷轰顶"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "田丰",
+        "skills": [
+         "御敌临前",
+         "风助火势"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "王平",
+        "skills": [
+         "威名显赫",
+         "烈火焚营"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "司马懿",
+        "skills": [
+         "未雨绸缪",
+         "潜龙在渊"
+        ],
+        "red": 0,
+        "skillRed": [
+         3,
+         3
+        ],
+        "grade": 0
+       },
+       {
+        "name": "郝昭",
+        "skills": [
+         "岿然不动",
+         "金城汤池"
+        ],
+        "red": 2,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 1
+       },
+       {
+        "name": "甘夫人",
+        "skills": [
+         "清风驱疾",
+         "折冲御侮"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "战八方",
+         "威名显赫"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "蒋钦2",
+        "skills": [
+         "瞋目横矛",
+         "天下骁锐"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "夏侯渊",
+        "skills": [
+         "虎步连环",
+         "千里突袭"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "洗筋伐髓",
+         "潜龙在渊"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁术",
+        "skills": [
+         "步步为营",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "貂蝉",
+        "skills": [
+         "蹈锋饮血",
+         "横征暴敛"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "左慈",
+        "skills": [
+         "折冲御侮",
+         "金城汤池"
+        ],
+        "red": 4,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 1
+       },
+       {
+        "name": "张飞",
+        "skills": [
+         "十面埋伏",
+         "疾行侧击"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "关羽",
+        "skills": [
+         "冲锐巧变",
+         "水淹七军"
+        ],
+        "red": 0,
+        "skillRed": [
+         2,
+         3
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "庞统",
+        "skills": [
+         "惩前毖后",
+         "上智为间"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "机变无穷",
+         "文治武功"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "刘禅",
+        "skills": [
+         "铸甲销戈",
+         "暗渡阴平"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "方圆阵",
+      "heroes": [
+       {
+        "name": "曹丕",
+        "skills": [
+         "折冲御侮",
+         "上兵伐谋"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "夏侯惇",
+        "skills": [
+         "步步为营",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "司马懿",
+        "skills": [
+         "运智铺谋",
+         "智破千军"
+        ],
+        "red": 3,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "方圆阵",
+      "heroes": [
+       {
+        "name": "貂蝉",
+        "skills": [
+         "空城计",
+         "披坚执锐"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马腾",
+        "skills": [
+         "天下骁锐",
+         "久砺成锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马云禄",
+        "skills": [
+         "铁骑横冲",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         4
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "战八方",
+         "威名显赫"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "蒋钦2",
+        "skills": [
+         "瞋目横矛",
+         "天下骁锐"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "夏侯渊",
+        "skills": [
+         "虎步连环",
+         "千里突袭"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "洗筋伐髓",
+         "潜龙在渊"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁术",
+        "skills": [
+         "步步为营",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "貂蝉",
+        "skills": [
+         "蹈锋饮血",
+         "横征暴敛"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "左慈",
+        "skills": [
+         "折冲御侮",
+         "金城汤池"
+        ],
+        "red": 4,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 1
+       },
+       {
+        "name": "张飞",
+        "skills": [
+         "十面埋伏",
+         "疾行侧击"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "关羽",
+        "skills": [
+         "冲锐巧变",
+         "水淹七军"
+        ],
+        "red": 0,
+        "skillRed": [
+         2,
+         3
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "黄盖",
+        "skills": [
+         "暗渡阴平",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "魏延",
+        "skills": [
+         "蹈锋饮血",
+         "横征暴敛"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "关羽",
+        "skills": [
+         "疾行侧击",
+         "破阵驰围"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "左慈",
+        "skills": [
+         "折冲御侮",
+         "调和阴阳"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 1
+       },
+       {
+        "name": "郭嘉",
+        "skills": [
+         "筹策夺锋",
+         "上智为间"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "程昱",
+        "skills": [
+         "明其虚实",
+         "文武双全"
+        ],
+        "red": 0,
+        "skillRed": [
+         4,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "朱儁",
+        "skills": [
+         "狂风大作",
+         "上兵伐谋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "忘私相助",
+         "洗筋伐髓"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         4
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁术",
+        "skills": [
+         "步步为营",
+         "蓄势待发"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "战八方",
+         "断戈夺锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "大乔",
+        "skills": [
+         "烈火焚营",
+         "任人唯贤"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张辽",
+        "skills": [
+         "威名显赫",
+         "摧坚克难"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "方圆阵",
+      "heroes": [
+       {
+        "name": "荀彧",
+        "skills": [
+         "折冲御侮",
+         "清风驱疾"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "曹丕",
+        "skills": [
+         "保境安民",
+         "知人善任"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "司马懿",
+        "skills": [
+         "运智铺谋",
+         "谋而后动"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         3
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "祝融",
+        "skills": [
+         "胜敌益强",
+         "十面埋伏"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "朱儁",
+        "skills": [
+         "文武双全",
+         "拔刀相向"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "合聚群雄",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "夏侯惇",
+        "skills": [
+         "诱敌深入",
+         "忘私相助"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "南华老仙",
+        "skills": [
+         "黄天惑心",
+         "韬光养晦"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "徐晃",
+        "skills": [
+         "十面埋伏",
+         "穷追不舍"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "方圆阵",
+      "heroes": [
+       {
+        "name": "钟会",
+        "skills": [
+         "明其虚实",
+         "烈火张天"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "荀彧",
+        "skills": [
+         "折冲御侮",
+         "践墨随敌"
+        ],
+        "red": 0,
+        "skillRed": [
+         3,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "王异",
+        "skills": [
+         "谋而后动",
+         "运智铺谋"
+        ],
+        "red": 3,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "马超",
+        "skills": [
+         "斩将夺旗",
+         "摧坚克难"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         4
+        ],
+        "grade": 0
+       },
+       {
+        "name": "庞统",
+        "skills": [
+         "青囊急救",
+         "百战不殆"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "黄月英",
+        "skills": [
+         "合聚群雄",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "战八方",
+         "断戈夺锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "大乔",
+        "skills": [
+         "烈火焚营",
+         "任人唯贤"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张辽",
+        "skills": [
+         "威名显赫",
+         "摧坚克难"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "方圆阵",
+      "heroes": [
+       {
+        "name": "荀彧",
+        "skills": [
+         "折冲御侮",
+         "清风驱疾"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "曹丕",
+        "skills": [
+         "保境安民",
+         "知人善任"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "司马懿",
+        "skills": [
+         "运智铺谋",
+         "谋而后动"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         3
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "祝融",
+        "skills": [
+         "胜敌益强",
+         "十面埋伏"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "朱儁",
+        "skills": [
+         "文武双全",
+         "拔刀相向"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "合聚群雄",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "祝融",
+        "skills": [
+         "锐不可当",
+         "及锋而试"
+        ],
+        "red": 5,
+        "skillRed": [
+         2,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮2",
+        "skills": [
+         "保境安民",
+         "挫锐折锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "蹈锋饮血",
+         "合聚群雄"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "陆逊",
+        "skills": [
+         "拔刀相向",
+         "烈火焚营"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "田丰",
+        "skills": [
+         "知人善任",
+         "御敌临前"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "陆抗",
+        "skills": [
+         "风助火势",
+         "折冲御侮"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         4
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "夏侯惇",
+        "skills": [
+         "避其锐气",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张飞",
+        "skills": [
+         "十面埋伏",
+         "水淹七军"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宝",
+        "skills": [
+         "五雷轰顶",
+         "奇门遁甲"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "料事如神",
+         "御敌临前"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "坚如磐石",
+         "刚烈"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "姜维",
+        "skills": [
+         "洗筋伐髓",
+         "摧坚克难"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "邓艾",
+        "skills": [
+         "折冲御侮",
+         "清风驱疾"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "魏延",
+        "skills": [
+         "胜敌益强",
+         "蹈锋饮血"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         3
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张飞",
+        "skills": [
+         "疾行侧击",
+         "瞋目横矛"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "司马懿",
+        "skills": [
+         "明其虚实",
+         "未雨绸缪"
+        ],
+        "red": 4,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 2
+       },
+       {
+        "name": "曹仁",
+        "skills": [
+         "蓄势待发",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张春华",
+        "skills": [
+         "运筹帷幄",
+         "随机应变"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "贾诩",
+        "skills": [
+         "神略制变",
+         "惩前毖后"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "蔡文姬",
+        "skills": [
+         "清风驱疾",
+         "料事如神"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宁",
+        "skills": [
+         "谈笑诛心",
+         "潜师袭远"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "刘备",
+        "skills": [
+         "恩威并行",
+         "披坚执锐"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "魏延",
+        "skills": [
+         "刚烈",
+         "蹈锋饮血"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张飞",
+        "skills": [
+         "避其锐气",
+         "疾行侧击"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "陆逊",
+        "skills": [
+         "明其虚实",
+         "拔刀相向"
+        ],
+        "red": 3,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 1
+       },
+       {
+        "name": "孙权",
+        "skills": [
+         "御敌临前",
+         "风助火势"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "荀彧",
+        "skills": [
+         "折冲御侮",
+         "诱敌深入"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "无难之志",
+         "攻其不备"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马腾",
+        "skills": [
+         "运筹帷幄",
+         "久砺成锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马云禄",
+        "skills": [
+         "兵贵神速",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "姜维",
+        "skills": [
+         "胜敌益强",
+         "明其虚实"
+        ],
+        "red": 0,
+        "skillRed": [
+         1,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "钟会",
+        "skills": [
+         "同舟共济",
+         "蹈锋饮血"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮2",
+        "skills": [
+         "折冲御侮",
+         "黄天惑心"
+        ],
+        "red": 2,
+        "skillRed": [
+         2,
+         0
+        ],
+        "grade": 2
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "于禁",
+        "skills": [
+         "避其锐气",
+         "随机应变"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "司马懿",
+        "skills": [
+         "算无遗策",
+         "未雨绸缪"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "贾诩",
+        "skills": [
+         "上智为间",
+         "风助火势"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "陆逊",
+        "skills": [
+         "算无遗策",
+         "未雨绸缪"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "徐盛",
+        "skills": [
+         "运筹帷幄",
+         "固若金汤"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 0
+       },
+       {
+        "name": "周泰",
+        "skills": [
+         "横征暴敛",
+         "蹈锋饮血"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "姜维",
+        "skills": [
+         "胜敌益强",
+         "明其虚实"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "甘夫人",
+        "skills": [
+         "恩威并行",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "南华老仙",
+        "skills": [
+         "金城汤池",
+         "保境安民"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "马超",
+        "skills": [
+         "兵贵神速",
+         "势如破竹"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮2",
+        "skills": [
+         "潜师袭远",
+         "睿虑合图"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 3
+       },
+       {
+        "name": "张飞",
+        "skills": [
+         "舍生取义",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "疾行侧击",
+         "十面埋伏"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "蒋钦2",
+        "skills": [
+         "伏兵四起",
+         "断戈夺锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马云禄",
+        "skills": [
+         "铁骑横冲",
+         "骁勇之姿"
+        ],
+        "red": 4,
+        "skillRed": [
+         2,
+         5
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "孟获",
+        "skills": [
+         "横征暴敛",
+         "天下骁锐"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "胜敌益强",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         3,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "南华老仙",
+        "skills": [
+         "折冲御侮",
+         "烈火张天"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "司马懿",
+        "skills": [
+         "未雨绸缪",
+         "奇正相生"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "曹丕",
+        "skills": [
+         "知人善任",
+         "断敌粮道"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "邓艾",
+        "skills": [
+         "避其锐气",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "南华老仙",
+        "skills": [
+         "践墨随敌",
+         "蹈锋饮血"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "木鹿大王",
+        "skills": [
+         "乐不思蜀",
+         "御敌临前"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "胜敌益强",
+         "天下骁锐"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 2
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "鲁肃",
+        "skills": [
+         "诱敌深入",
+         "暗渡阴平"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "关羽",
+        "skills": [
+         "伏兵四起",
+         "十面埋伏"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宁",
+        "skills": [
+         "明其虚实",
+         "黄天惑心"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         2
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "司马懿",
+        "skills": [
+         "未雨绸缪",
+         "潜龙在渊"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "荀彧",
+        "skills": [
+         "折冲御侮",
+         "保境安民"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "周泰",
+        "skills": [
+         "同舟共济",
+         "挫锐折锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "疾行侧击",
+         "十面埋伏"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "貂蝉",
+        "skills": [
+         "天下骁锐",
+         "折冲御侮"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张辽",
+        "skills": [
+         "摧坚克难",
+         "势如破竹"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "姜维",
+        "skills": [
+         "胜敌益强",
+         "锐不可当"
+        ],
+        "red": 4,
+        "skillRed": [
+         4,
+         0
+        ],
+        "grade": 2
+       },
+       {
+        "name": "钟会",
+        "skills": [
+         "保境安民",
+         "指点乾坤"
+        ],
+        "red": 0,
+        "skillRed": [
+         1,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "甄洛",
+        "skills": [
+         "避其锐气",
+         "铸甲销戈"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "黄盖",
+        "skills": [
+         "同舟共济",
+         "忘私相助"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "程昱",
+        "skills": [
+         "拔刀相向",
+         "明其虚实"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "蒋钦2",
+        "skills": [
+         "烈火焚营",
+         "伏兵四起"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "袁术",
+        "skills": [
+         "同舟共济",
+         "挫锐折锋"
+        ],
+        "red": 4,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 2
+       },
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "横征暴敛",
+         "蹈锋饮血"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "朱儁",
+        "skills": [
+         "青囊急救",
+         "暗渡阴平"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "黄盖",
+        "skills": [
+         "战八方",
+         "韬光养晦"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "吕蒙",
+        "skills": [
+         "上智为间",
+         "御敌临前"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "周瑜",
+        "skills": [
+         "出其不意",
+         "王佐之才"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "甘夫人",
+        "skills": [
+         "折冲御侮",
+         "知人善任"
+        ],
+        "red": 0,
+        "skillRed": [
+         3,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宁",
+        "skills": [
+         "黄天惑心",
+         "胜敌益强"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         1
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宝",
+        "skills": [
+         "未雨绸缪",
+         "烈火焚营"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "天下骁锐",
+         "无难之志"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马腾",
+        "skills": [
+         "以静制动",
+         "披坚执锐"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "王双",
+        "skills": [
+         "铁骑横冲",
+         "锐不可当"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 1
+       }
+      ]
+     },
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "南华老仙",
+        "skills": [
+         "经天纬地",
+         "百战不殆"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "横征暴敛",
+         "蹈锋饮血"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁术",
+        "skills": [
+         "步步为营",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "方圆阵",
+      "heroes": [
+       {
+        "name": "糜夫人",
+        "skills": [
+         "折冲御侮",
+         "铸甲销戈"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "法正",
+        "skills": [
+         "上智为间",
+         "恩威并行"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "黄忠",
+        "skills": [
+         "三军夺气",
+         "虎步连环"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "姜维",
+        "skills": [
+         "胜敌益强",
+         "神略制变"
+        ],
+        "red": 4,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 2
+       },
+       {
+        "name": "邓艾",
+        "skills": [
+         "践墨随敌",
+         "折冲御侮"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         2
+        ],
+        "grade": 0
+       },
+       {
+        "name": "钟会",
+        "skills": [
+         "随机应变",
+         "蓄势待发"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "黄盖",
+        "skills": [
+         "固若金汤",
+         "铸甲销戈"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "蒋钦2",
+        "skills": [
+         "伏兵四起",
+         "十面埋伏"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "周瑜",
+        "skills": [
+         "狂风大作",
+         "奇门遁甲"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "鱼鳞阵",
+      "heroes": [
+       {
+        "name": "赵云",
+        "skills": [
+         "掠阵破军",
+         "洗筋伐髓"
+        ],
+        "red": 0,
+        "skillRed": [
+         4,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "甘夫人",
+        "skills": [
+         "天下骁锐",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "刘禅",
+        "skills": [
+         "挫锐折锋",
+         "百战不殆"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "无难之志",
+         "十面埋伏"
+        ],
+        "red": 0,
+        "skillRed": [
+         4,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "蒋钦2",
+        "skills": [
+         "天下骁锐",
+         "斩将夺旗"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马云禄",
+        "skills": [
+         "虎步连环",
+         "攻其不备"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "祝融",
+        "skills": [
+         "及锋而试",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         2
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "铸甲销戈",
+         "三军夺气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "貂蝉",
+        "skills": [
+         "避其锐气",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "姜维",
+        "skills": [
+         "胜敌益强",
+         "未雨绸缪"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "黄月英",
+        "skills": [
+         "折冲御侮",
+         "奇正相生"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "钟会",
+        "skills": [
+         "随机应变",
+         "知人善任"
+        ],
+        "red": 2,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "王佐之才",
+         "保境安民"
+        ],
+        "red": 4,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 3
+       },
+       {
+        "name": "诸葛瑾",
+        "skills": [
+         "折冲御侮",
+         "睿虑合图"
+        ],
+        "red": 0,
+        "skillRed": [
+         4,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "周瑜2",
+        "skills": [
+         "胜敌益强",
+         "黄天惑心"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "司马懿",
+        "skills": [
+         "拔刀相向",
+         "未雨绸缪"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         4
+        ],
+        "grade": 0
+       },
+       {
+        "name": "步练师",
+        "skills": [
+         "青囊急救",
+         "调和阴阳"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "周泰",
+        "skills": [
+         "以静制动",
+         "挫锐折锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "一字阵",
+      "heroes": [
+       {
+        "name": "蒋钦2",
+        "skills": [
+         "轻装驰援",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宝",
+        "skills": [
+         "上智为间",
+         "上兵伐谋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张飞",
+        "skills": [
+         "疾行侧击",
+         "十面埋伏"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "无难之志",
+         "十面埋伏"
+        ],
+        "red": 0,
+        "skillRed": [
+         4,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "蒋钦2",
+        "skills": [
+         "天下骁锐",
+         "斩将夺旗"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马云禄",
+        "skills": [
+         "虎步连环",
+         "攻其不备"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "祝融",
+        "skills": [
+         "及锋而试",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         2
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "铸甲销戈",
+         "三军夺气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "貂蝉",
+        "skills": [
+         "避其锐气",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "姜维",
+        "skills": [
+         "胜敌益强",
+         "未雨绸缪"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "黄月英",
+        "skills": [
+         "折冲御侮",
+         "奇正相生"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "钟会",
+        "skills": [
+         "随机应变",
+         "知人善任"
+        ],
+        "red": 2,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "夏侯惇",
+        "skills": [
+         "横征暴敛",
+         "固若金汤"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "曹丕",
+        "skills": [
+         "知人善任",
+         "断敌粮道"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "司马懿",
+        "skills": [
+         "未雨绸缪",
+         "经天纬地"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "疾行侧击",
+         "十面埋伏"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "蒋钦2",
+        "skills": [
+         "天下骁锐",
+         "上智为间"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马云禄",
+        "skills": [
+         "铁骑横冲",
+         "骁勇之姿"
+        ],
+        "red": 4,
+        "skillRed": [
+         2,
+         5
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "孟获",
+        "skills": [
+         "同舟共济",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "胜敌益强",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         3,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "南华老仙",
+        "skills": [
+         "折冲御侮",
+         "烈火张天"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "周瑜2",
+        "skills": [
+         "胜敌益强",
+         "惩前毖后"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛瑾",
+        "skills": [
+         "折冲御侮",
+         "空城计"
+        ],
+        "red": 0,
+        "skillRed": [
+         4,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "践墨随敌",
+         "机变无穷"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "左慈",
+        "skills": [
+         "蓄势待发",
+         "保境安民"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宁",
+        "skills": [
+         "烈火焚营",
+         "文武双全"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "田丰",
+        "skills": [
+         "风助火势",
+         "黄天惑心"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "貂蝉",
+        "skills": [
+         "避其锐气",
+         "步步为营"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "合聚群雄",
+         "烈火张天"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "及锋而试",
+         "锐不可当"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         3
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "马超",
+        "skills": [
+         "摧坚克难",
+         "伏兵四起"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "庞统",
+        "skills": [
+         "避其锐气",
+         "奇正相生"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张辽",
+        "skills": [
+         "水淹七军",
+         "文武双全"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "姜维",
+        "skills": [
+         "洗筋伐髓",
+         "胜敌益强"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "折冲御侮",
+         "机变无穷"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "钟会",
+        "skills": [
+         "合聚群雄",
+         "断敌粮道"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "祝融",
+        "skills": [
+         "锐不可当",
+         "十面埋伏"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 2
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "挫锐折锋",
+         "践墨随敌"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁绍",
+        "skills": [
+         "保境安民",
+         "御敌临前"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "周瑜2",
+        "skills": [
+         "胜敌益强",
+         "惩前毖后"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛瑾",
+        "skills": [
+         "折冲御侮",
+         "空城计"
+        ],
+        "red": 0,
+        "skillRed": [
+         4,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "践墨随敌",
+         "机变无穷"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "貂蝉",
+        "skills": [
+         "避其锐气",
+         "步步为营"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "合聚群雄",
+         "烈火张天"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "及锋而试",
+         "锐不可当"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         3
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "左慈",
+        "skills": [
+         "蓄势待发",
+         "保境安民"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宁",
+        "skills": [
+         "烈火焚营",
+         "文武双全"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "田丰",
+        "skills": [
+         "风助火势",
+         "黄天惑心"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "狂风大作",
+         "黄天惑心"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "夏侯惇",
+        "skills": [
+         "横征暴敛",
+         "蹈锋饮血"
+        ],
+        "red": 0,
+        "skillRed": [
+         2,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "黄月英",
+        "skills": [
+         "神略制变",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "祝融",
+        "skills": [
+         "胜敌益强",
+         "锐不可当"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 2
+       },
+       {
+        "name": "南华老仙",
+        "skills": [
+         "折冲御侮",
+         "合聚群雄"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "步步为营",
+         "坚如磐石"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "陆逊",
+        "skills": [
+         "奇门遁甲",
+         "韬光养晦"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         4
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张昭",
+        "skills": [
+         "烈火焚营",
+         "清风驱疾"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "步练师",
+        "skills": [
+         "运筹帷幄",
+         "青囊急救"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "周瑜2",
+        "skills": [
+         "胜敌益强",
+         "惩前毖后"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛瑾",
+        "skills": [
+         "折冲御侮",
+         "空城计"
+        ],
+        "red": 0,
+        "skillRed": [
+         4,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "践墨随敌",
+         "洗筋伐髓"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "左慈",
+        "skills": [
+         "保境安民",
+         "蓄势待发"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宁",
+        "skills": [
+         "风助火势",
+         "未雨绸缪"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "郭嘉",
+        "skills": [
+         "烈火焚营",
+         "文武双全"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "貂蝉",
+        "skills": [
+         "避其锐气",
+         "步步为营"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "合聚群雄",
+         "烈火张天"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "及锋而试",
+         "锐不可当"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         3
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "方圆阵",
+      "heroes": [
+       {
+        "name": "糜夫人",
+        "skills": [
+         "蓄势待发",
+         "知人善任"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "庞统",
+        "skills": [
+         "披坚执锐",
+         "惩前毖后"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "王双",
+        "skills": [
+         "横扫千军",
+         "洗筋伐髓"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "孟获",
+        "skills": [
+         "避其锐气",
+         "合聚群雄"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "木鹿大王",
+        "skills": [
+         "任人唯贤",
+         "烈火焚营"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "威名显赫",
+         "锐不可当"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 2
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "田丰",
+        "skills": [
+         "折冲御侮",
+         "决水破敌"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张角",
+        "skills": [
+         "未雨绸缪",
+         "五雷轰顶"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宁",
+        "skills": [
+         "明其虚实",
+         "黄天惑心"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "周瑜2",
+        "skills": [
+         "胜敌益强",
+         "惩前毖后"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛瑾",
+        "skills": [
+         "折冲御侮",
+         "空城计"
+        ],
+        "red": 0,
+        "skillRed": [
+         4,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "践墨随敌",
+         "洗筋伐髓"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "左慈",
+        "skills": [
+         "保境安民",
+         "蓄势待发"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宁",
+        "skills": [
+         "风助火势",
+         "未雨绸缪"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "郭嘉",
+        "skills": [
+         "烈火焚营",
+         "文武双全"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "貂蝉",
+        "skills": [
+         "避其锐气",
+         "步步为营"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "合聚群雄",
+         "烈火张天"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "及锋而试",
+         "锐不可当"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         3
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "袁术",
+        "skills": [
+         "任人唯贤",
+         "十面埋伏"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "如沐春风",
+         "忘私相助"
+        ],
+        "red": 5,
+        "skillRed": [
+         5,
+         5
+        ],
+        "grade": 2
+       },
+       {
+        "name": "朱儁",
+        "skills": [
+         "韬光养晦",
+         "运筹帷幄"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "孟获",
+        "skills": [
+         "践墨随敌",
+         "合聚群雄"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁绍",
+        "skills": [
+         "烈火焚营",
+         "披坚执锐"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "威名显赫",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "方圆阵",
+      "heroes": [
+       {
+        "name": "张春华",
+        "skills": [
+         "折冲御侮",
+         "知人善任"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "田丰",
+        "skills": [
+         "未雨绸缪",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "司马懿",
+        "skills": [
+         "运智铺谋",
+         "谋而后动"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "周瑜2",
+        "skills": [
+         "胜敌益强",
+         "明其虚实"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "荀彧",
+        "skills": [
+         "神略制变",
+         "保境安民"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "狂风大作",
+         "洗筋伐髓"
+        ],
+        "red": 2,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "夏侯惇",
+        "skills": [
+         "横征暴敛",
+         "蹈锋饮血"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孙坚2",
+        "skills": [
+         "威名显赫",
+         "威震华夏"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "乐进",
+        "skills": [
+         "无难之志",
+         "铸甲销戈"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "周泰",
+        "skills": [
+         "步步为营",
+         "坚如磐石"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "陆逊",
+        "skills": [
+         "未雨绸缪",
+         "韬光养晦"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "南华老仙",
+        "skills": [
+         "烈火张天",
+         "知人善任"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "董卓",
+        "skills": [
+         "横征暴敛",
+         "忘私相助"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马超",
+        "skills": [
+         "摧坚克难",
+         "伏兵四起"
+        ],
+        "red": 0,
+        "skillRed": [
+         3,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张飞",
+        "skills": [
+         "拔刀相向",
+         "及锋而试"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "徐庶",
+        "skills": [
+         "胜敌益强",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "钟会",
+        "skills": [
+         "烈火张天",
+         "一计决胜"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁绍",
+        "skills": [
+         "清风驱疾",
+         "知人善任"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "夏侯渊",
+        "skills": [
+         "威震华夏",
+         "威名显赫"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮2",
+        "skills": [
+         "保境安民",
+         "固若金汤"
+        ],
+        "red": 3,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 1
+       },
+       {
+        "name": "乐进",
+        "skills": [
+         "料事如神",
+         "十面埋伏"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "周瑜2",
+        "skills": [
+         "运智铺谋",
+         "谋而后动"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "甘夫人",
+        "skills": [
+         "保境安民",
+         "青囊急救"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "践墨随敌",
+         "潜师袭远"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "姜维",
+        "skills": [
+         "锐不可当",
+         "胜敌益强"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         2
+        ],
+        "grade": 0
+       },
+       {
+        "name": "钟会",
+        "skills": [
+         "同舟共济",
+         "金城汤池"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁绍",
+        "skills": [
+         "指点乾坤",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "曹仁",
+        "skills": [
+         "固若金汤",
+         "蹈锋饮血"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "司马懿",
+        "skills": [
+         "算无遗策",
+         "未雨绸缪"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 0
+       },
+       {
+        "name": "程昱",
+        "skills": [
+         "黄天惑心",
+         "奇门遁甲"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "朱儁",
+        "skills": [
+         "运智铺谋",
+         "乘间投隙"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "忘私相助",
+         "洗筋伐髓"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         4
+        ],
+        "grade": 2
+       },
+       {
+        "name": "袁术",
+        "skills": [
+         "百战不殆",
+         "运筹帷幄"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "姜维",
+        "skills": [
+         "胜敌益强",
+         "奇正相生"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁绍",
+        "skills": [
+         "狂风大作",
+         "料事如神"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "甘夫人",
+        "skills": [
+         "恩威并行",
+         "乐不思蜀"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "荀攸",
+        "skills": [
+         "算无遗策",
+         "奇门遁甲"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "荀彧",
+        "skills": [
+         "同舟共济",
+         "黄天惑心"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "曹丕",
+        "skills": [
+         "风助火势",
+         "经天纬地"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "周瑜2",
+        "skills": [
+         "运智铺谋",
+         "谋而后动"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "蒋钦2",
+        "skills": [
+         "同舟共济",
+         "空城计"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "机变无穷",
+         "惩前毖后"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "祝融",
+        "skills": [
+         "十面埋伏",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         2
+        ],
+        "grade": 0
+       },
+       {
+        "name": "貂蝉",
+        "skills": [
+         "清风驱疾",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "天下骁锐",
+         "疾行侧击"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "姜维",
+        "skills": [
+         "胜敌益强",
+         "王佐之才"
+        ],
+        "red": 3,
+        "skillRed": [
+         2,
+         0
+        ],
+        "grade": 2
+       },
+       {
+        "name": "钟会",
+        "skills": [
+         "指点乾坤",
+         "践墨随敌"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁术",
+        "skills": [
+         "知人善任",
+         "蓄势待发"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "南华老仙",
+        "skills": [
+         "经天纬地",
+         "百战不殆"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "横征暴敛",
+         "蹈锋饮血"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁术",
+        "skills": [
+         "步步为营",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "乐进",
+        "skills": [
+         "天下骁锐",
+         "无难之志"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马腾",
+        "skills": [
+         "以静制动",
+         "披坚执锐"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "王双",
+        "skills": [
+         "铁骑横冲",
+         "锐不可当"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 1
+       }
+      ]
+     },
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "糜夫人",
+        "skills": [
+         "折冲御侮",
+         "铸甲销戈"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张辽",
+        "skills": [
+         "威名显赫",
+         "虎步连环"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "法正",
+        "skills": [
+         "青囊急救",
+         "恩威并行"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "周瑜2",
+        "skills": [
+         "运智铺谋",
+         "谋而后动"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "蒋钦2",
+        "skills": [
+         "同舟共济",
+         "空城计"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "机变无穷",
+         "惩前毖后"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "祝融",
+        "skills": [
+         "十面埋伏",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         2
+        ],
+        "grade": 0
+       },
+       {
+        "name": "貂蝉",
+        "skills": [
+         "清风驱疾",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "天下骁锐",
+         "疾行侧击"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "姜维",
+        "skills": [
+         "胜敌益强",
+         "王佐之才"
+        ],
+        "red": 3,
+        "skillRed": [
+         2,
+         0
+        ],
+        "grade": 2
+       },
+       {
+        "name": "钟会",
+        "skills": [
+         "指点乾坤",
+         "践墨随敌"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁术",
+        "skills": [
+         "知人善任",
+         "蓄势待发"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "袁术",
+        "skills": [
+         "同舟共济",
+         "步步为营"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "洗筋伐髓",
+         "及锋而试"
+        ],
+        "red": 0,
+        "skillRed": [
+         4,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宝",
+        "skills": [
+         "明其虚实",
+         "筹策夺锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "方圆阵",
+      "heroes": [
+       {
+        "name": "蒋钦2",
+        "skills": [
+         "舍生取义",
+         "文武双全"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马腾",
+        "skills": [
+         "战八方",
+         "天下骁锐"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "夏侯渊",
+        "skills": [
+         "铁骑横冲",
+         "千里突袭"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "祝融",
+        "skills": [
+         "锐不可当",
+         "威名显赫"
+        ],
+        "red": 5,
+        "skillRed": [
+         2,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "貂蝉",
+        "skills": [
+         "折冲御侮",
+         "狂风大作"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁绍",
+        "skills": [
+         "铸甲销戈",
+         "指点乾坤"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "周瑜2",
+        "skills": [
+         "明其虚实",
+         "筹策夺锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         1
+        ],
+        "grade": 0
+       },
+       {
+        "name": "步练师",
+        "skills": [
+         "保境安民",
+         "知人善任"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宁",
+        "skills": [
+         "黄天惑心",
+         "御敌临前"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         5
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "鱼鳞阵",
+      "heroes": [
+       {
+        "name": "魏延",
+        "skills": [
+         "蹈锋饮血",
+         "七进七出"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "刘禅",
+        "skills": [
+         "步步为营",
+         "蓄势待发"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "徐晃",
+        "skills": [
+         "战八方",
+         "疾行侧击"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "鱼鳞阵",
+      "heroes": [
+       {
+        "name": "南华老仙",
+        "skills": [
+         "避其锐气",
+         "挫锐折锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "冲锐巧变",
+         "水淹七军"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 1
+       },
+       {
+        "name": "木鹿大王",
+        "skills": [
+         "决水破敌",
+         "料事如神"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "鱼鳞阵",
+      "heroes": [
+       {
+        "name": "马超",
+        "skills": [
+         "七进七出",
+         "摧坚克难"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         2
+        ],
+        "grade": 0
+       },
+       {
+        "name": "甘夫人",
+        "skills": [
+         "折冲御侮",
+         "断敌粮道"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "刘禅",
+        "skills": [
+         "披坚执锐",
+         "瞋目横矛"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "孟获",
+        "skills": [
+         "避其锐气",
+         "忘私相助"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "威名显赫",
+         "十面埋伏"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "木鹿大王",
+        "skills": [
+         "战八方",
+         "青囊急救"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "锥形阵",
+      "heroes": [
+       {
+        "name": "刘备",
+        "skills": [
+         "恩威并行",
+         "挫锐折锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "胜敌益强",
+         "洗筋伐髓"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "蔡文姬",
+        "skills": [
+         "随机应变",
+         "知人善任"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "周瑜2",
+        "skills": [
+         "明其虚实",
+         "黄天惑心"
+        ],
+        "red": 0,
+        "skillRed": [
+         2,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "荀彧",
+        "skills": [
+         "折冲御侮",
+         "惩前毖后"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "诸葛亮",
+        "skills": [
+         "出其不意",
+         "奇正相生"
+        ],
+        "red": 2,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 2
+       }
+      ]
+     },
+     {
+      "formation": "鱼鳞阵",
+      "heroes": [
+       {
+        "name": "赵云",
+        "skills": [
+         "刚烈",
+         "摧坚克难"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孙坚2",
+        "skills": [
+         "拔刀相向",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "马云禄",
+        "skills": [
+         "万军辟易",
+         "乘虚而入"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "周泰",
+        "skills": [
+         "横征暴敛",
+         "蹈锋饮血"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         3
+        ],
+        "grade": 0
+       },
+       {
+        "name": "魏延",
+        "skills": [
+         "胜敌益强",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张飞",
+        "skills": [
+         "挫锐折锋",
+         "疾行侧击"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "刚烈",
+         "忘私相助"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "袁绍",
+        "skills": [
+         "无难之志",
+         "风助火势"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "战八方",
+         "胜敌益强"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         2
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "张宝",
+        "skills": [
+         "黄天惑心",
+         "出其不意"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "步练师",
+        "skills": [
+         "料事如神",
+         "睿虑合图"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "荀彧",
+        "skills": [
+         "岿然不动",
+         "同舟共济"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "南华老仙",
+        "skills": [
+         "清风驱疾",
+         "折冲御侮"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "田丰",
+        "skills": [
+         "避其锐气",
+         "运筹帷幄"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孙坚2",
+        "skills": [
+         "及锋而试",
+         "拔刀相向"
+        ],
+        "red": 4,
+        "skillRed": [
+         0,
+         3
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "周瑜2",
+        "skills": [
+         "胜敌益强",
+         "潜师袭远"
+        ],
+        "red": 0,
+        "skillRed": [
+         2,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宝",
+        "skills": [
+         "神略制变",
+         "指点乾坤"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宁",
+        "skills": [
+         "避其锐气",
+         "料事如神"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "鱼鳞阵",
+      "heroes": [
+       {
+        "name": "赵云",
+        "skills": [
+         "锐不可当",
+         "掠阵破军"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "甘夫人",
+        "skills": [
+         "步步为营",
+         "清风驱疾"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "关银屏",
+        "skills": [
+         "疾行侧击",
+         "乐不思蜀"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "司马懿",
+        "skills": [
+         "未雨绸缪",
+         "潜龙在渊"
+        ],
+        "red": 3,
+        "skillRed": [
+         0,
+         4
+        ],
+        "grade": 2
+       },
+       {
+        "name": "张春华",
+        "skills": [
+         "惩前毖后",
+         "折冲御侮"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "贾诩",
+        "skills": [
+         "刚烈",
+         "横征暴敛"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "方圆阵",
+      "heroes": [
+       {
+        "name": "吴国太",
+        "skills": [
+         "清风驱疾",
+         "挫锐折锋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "大乔",
+        "skills": [
+         "久砺成锋",
+         "折冲御侮"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         4
+        ],
+        "grade": 0
+       },
+       {
+        "name": "王异",
+        "skills": [
+         "谋而后动",
+         "运智铺谋"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "貂蝉",
+        "skills": [
+         "避其锐气",
+         "践墨随敌"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孟获",
+        "skills": [
+         "战八方",
+         "势如破竹"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "及锋而试",
+         "锐不可当"
+        ],
+        "red": 5,
+        "skillRed": [
+         0,
+         3
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "刚烈",
+         "固若金汤"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "司马懿",
+        "skills": [
+         "经天纬地",
+         "狂风大作"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "朱儁",
+        "skills": [
+         "蓄势待发",
+         "步步为营"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sides": [
+    [
+     {
+      "formation": "偃月阵",
+      "heroes": [
+       {
+        "name": "周瑜2",
+        "skills": [
+         "胜敌益强",
+         "潜师袭远"
+        ],
+        "red": 0,
+        "skillRed": [
+         2,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宝",
+        "skills": [
+         "神略制变",
+         "指点乾坤"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张宁",
+        "skills": [
+         "避其锐气",
+         "料事如神"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "鱼鳞阵",
+      "heroes": [
+       {
+        "name": "赵云",
+        "skills": [
+         "锐不可当",
+         "掠阵破军"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "甘夫人",
+        "skills": [
+         "步步为营",
+         "清风驱疾"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "关银屏",
+        "skills": [
+         "疾行侧击",
+         "乐不思蜀"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "司马懿",
+        "skills": [
+         "未雨绸缪",
+         "潜龙在渊"
+        ],
+        "red": 3,
+        "skillRed": [
+         0,
+         4
+        ],
+        "grade": 2
+       },
+       {
+        "name": "张春华",
+        "skills": [
+         "惩前毖后",
+         "折冲御侮"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "贾诩",
+        "skills": [
+         "刚烈",
+         "横征暴敛"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "formation": "雁形阵",
+      "heroes": [
+       {
+        "name": "陆逊",
+        "skills": [
+         "折冲御侮",
+         "横征暴敛"
+        ],
+        "red": 0,
+        "skillRed": [
+         5,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "孙权",
+        "skills": [
+         "风助火势",
+         "奇门遁甲"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "步练师",
+        "skills": [
+         "断敌粮道",
+         "蓄势待发"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "鱼鳞阵",
+      "heroes": [
+       {
+        "name": "魏延",
+        "skills": [
+         "蹈锋饮血",
+         "锐不可当"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "张飞",
+        "skills": [
+         "疾行侧击",
+         "避其锐气"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "甘夫人",
+        "skills": [
+         "恩威并行",
+         "清风驱疾"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     },
+     {
+      "formation": "箕形阵",
+      "heroes": [
+       {
+        "name": "皇甫嵩2",
+        "skills": [
+         "刚烈",
+         "践墨随敌"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       },
+       {
+        "name": "祝融",
+        "skills": [
+         "胜敌益强",
+         "及锋而试"
+        ],
+        "red": 5,
+        "skillRed": [
+         3,
+         0
+        ],
+        "grade": 3
+       },
+       {
+        "name": "朱儁",
+        "skills": [
+         "运筹帷幄",
+         "水淹七军"
+        ],
+        "red": 0,
+        "skillRed": [
+         0,
+         0
+        ],
+        "grade": 0
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ]
+}

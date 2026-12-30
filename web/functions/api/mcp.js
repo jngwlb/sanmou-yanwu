@@ -73,11 +73,13 @@ async function view(context) {
 let model;
 async function loadModel(context) {
   if (model) return model;
-  const [meta, weights] = await Promise.all([
+  const [meta, weights, database] = await Promise.all([
     asset(context, '/game-data/lineup_model.json').then(r => r.json()),
     asset(context, '/game-data/lineup_model.bin').then(r => r.arrayBuffer()),
+    asset(context, '/game-data/database.json').then(r => r.json()),
   ]);
-  model = new LineupEngine(new LineupScorer(meta, weights));
+  const signatures = Object.fromEntries(Object.entries(database.heroes).map(([name, hero]) => [name, hero.skill]));
+  model = new LineupEngine(new LineupScorer(meta, weights), signatures);
   return model;
 }
 

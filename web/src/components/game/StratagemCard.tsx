@@ -70,7 +70,11 @@ const StratagemCard = ({ stage }: { stage: StratagemStage }) => {
   const extraSupportSkills = stratagemSupportSkills(gameState);
   const poolHeroes = [...(gameState?.current_heroes ?? []), ...(gameState?.support_hero ? [gameState.support_hero] : [])];
   const poolSkills = [...(gameState?.current_skills ?? []), ...(gameState?.support_skills ?? []), ...extraSupportSkills];
-  const supportRequest = useSupportRequest(poolHeroes, poolSkills);
+  const supportRequest = useSupportRequest(
+    poolHeroes,
+    poolSkills,
+    gameState?.experiment?.experiment_group ?? 'optimized'
+  );
 
   const excluded = new Set([...poolHeroes, ...poolSkills, ...Object.values(currentRoundInputs).flat()]);
   const heroCandidates = availableHeroes.filter((hero) => {

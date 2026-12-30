@@ -400,6 +400,7 @@ const TeamBuilder = ({
         name: slot.hero ?? '',
         skills: slot.skills,
         red: slot.hero && supportItems.has(slot.hero) ? MAX_RED : 0,
+        redAssumed: Boolean(slot.hero && supportItems.has(slot.hero)),
       }))
     );
     navigate('/simulate');
@@ -408,10 +409,14 @@ const TeamBuilder = ({
   const unknownHeroes = new Set(evaluation.unknown.heroes);
   const unknownSkills = new Set(evaluation.unknown.skills);
   const slots = layout.flat();
+  const openings = slots.filter((slot) => slot.hero && slot.skills.includes(null));
+  const remainingSkills = skills.filter((skill) => !placed.skills.has(skill));
+  const canFillSkill = openings.some((slot) =>
+    remainingSkills.some((skill) => skill !== defaultSkill[slot.hero ?? ''])
+  );
+  const skillFillBlocked = openings.length > 0 && remainingSkills.length > 0 && !canFillSkill;
   const canFill =
-    (slots.some((slot) => !slot.hero) && heroes.some((hero) => !placed.heroes.has(hero))) ||
-    (slots.some((slot) => slot.hero && slot.skills.includes(null)) &&
-      skills.some((skill) => !placed.skills.has(skill)));
+    (slots.some((slot) => !slot.hero) && heroes.some((hero) => !placed.heroes.has(hero))) || canFillSkill;
 
   return (
     <Box
@@ -449,6 +454,11 @@ const TeamBuilder = ({
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
         拖动卡片或点格子调整。评分是模型估计的队伍强度，满分 100，淘汰赛队伍平均约 50。
       </Typography>
+      {mode === 'manual' && skillFillBlocked && (
+        <Typography variant="caption" color="text.secondary" role="note" sx={{ display: 'block', mb: 1 }}>
+          剩余战法与空位武将的自带战法重复，相关格子保持为空。
+        </Typography>
+      )}
       {error && (
         <Alert
           severity="error"

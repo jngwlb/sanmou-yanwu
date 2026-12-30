@@ -9,7 +9,9 @@ import type {
   GameState,
   StratagemRecord,
 } from '../types/game';
-import { initializeTelemetry } from '../services/telemetry';
+import { beginTelemetrySession, initializeTelemetry } from '../services/telemetry';
+import { initializeMatchTelemetry } from '../services/matchTelemetry';
+import { initializeExperimentTelemetry } from '../services/experiment';
 
 const GameContext = createContext<GameContextValue | undefined>(undefined);
 
@@ -168,7 +170,13 @@ const sameItems = (left: string[], right: string[]): boolean =>
 export const gameReducer = (state: ReducerState, action: GameAction): ReducerState => {
   switch (action.type) {
     case 'START_GAME': {
-      const newGameState = createInitialGameState(action.heroes, action.skills);
+      const newGameState: GameState = {
+        ...createInitialGameState(action.heroes, action.skills),
+        ...(action.experiment ? { experiment: action.experiment } : {}),
+        ...(action.telemetrySessionId
+          ? { telemetry_session_id: action.telemetrySessionId }
+          : {}),
+      };
       return {
         ...state,
         gameState: newGameState,
@@ -467,6 +475,8 @@ export const GameProvider = ({ children, databaseItems }: GameProviderProps) => 
 
   useEffect(() => {
     initializeTelemetry();
+    initializeMatchTelemetry();
+    initializeExperimentTelemetry();
   }, []);
 
   useEffect(() => {
@@ -500,6 +510,9 @@ export const GameProvider = ({ children, databaseItems }: GameProviderProps) => 
   useEffect(() => {
     const savedProgress = storage.loadGameProgress();
     if (savedProgress?.gameState) {
+      if (savedProgress.gameState.telemetry_session_id) {
+        beginTelemetrySession(savedProgress.gameState.telemetry_session_id);
+      }
       dispatch({ type: 'RESTORE_PROGRESS', payload: savedProgress });
     }
   }, []);

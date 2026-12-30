@@ -48,7 +48,13 @@ def build_of(battle: dict, side: str) -> dict:
     return {
         "formation": battle["formations"][side]["name"],
         "heroes": [
-            {"name": hero["name"], "skills": list(hero["skills"][1:3]), "red": int(hero.get("red") or 0)}
+            {
+                "name": hero["name"],
+                "skills": list(hero["skills"][1:3]),
+                "red": int(hero.get("red") or 0),
+                "skillRed": [int(value or 0) for value in hero.get("skillRed", [])[1:3]],
+                "grade": int(hero.get("skillRed", [0])[0] or 0),
+            }
             for hero in battle[side]
         ],
     }

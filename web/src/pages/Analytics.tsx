@@ -20,6 +20,9 @@ import ResponsiveDisclosure from '../components/common/ResponsiveDisclosure';
 import PageIntro from '../components/common/PageIntro';
 import type { TelemetryData, TelemetryItemAggregate } from '../types/telemetryData';
 import { loadTelemetryData } from '../services/telemetryData';
+import { loadMatchOutcomeData } from '../services/matchOutcomeData';
+import MatchOutcomeAnalytics from '../components/analytics/MatchOutcomeAnalytics';
+import type { MatchOutcomeData } from '../types/matchOutcomeData';
 
 interface ScrollableAnalyticsTableProps {
   children: ReactNode;
@@ -265,6 +268,7 @@ const TelemetryAnalyticsSection = ({
 
 const Analytics = () => {
   const [telemetry, setTelemetry] = useState<TelemetryData | null>(null);
+  const [matchOutcomes, setMatchOutcomes] = useState<MatchOutcomeData | null>(null);
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
@@ -273,6 +277,11 @@ const Analytics = () => {
       .catch((telemetryError) => {
         console.warn('Player-choice telemetry is unavailable', telemetryError);
         setUnavailable(true);
+      });
+    void loadMatchOutcomeData()
+      .then(setMatchOutcomes)
+      .catch((matchError) => {
+        console.warn('Match outcome telemetry is unavailable', matchError);
       });
   }, []);
 
@@ -291,6 +300,7 @@ const Analytics = () => {
           </Typography>
         )}
       </Box>
+      {matchOutcomes && <MatchOutcomeAnalytics data={matchOutcomes} />}
     </Box>
   );
 };

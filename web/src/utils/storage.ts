@@ -7,6 +7,7 @@ export const GAME_PROGRESS_STORAGE_VERSION = 1;
 export const TEAM_BUILDER_STORAGE_KEY = 'teamBuilder';
 export const SIMULATOR_STORAGE_KEY = 'simulator';
 const SELECTED_SEASON_KEY = 'selectedSeason';
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 const COOKIE_OPTS: Cookies.CookieAttributes = { expires: 365, path: '/', sameSite: 'Lax' };
 
@@ -90,7 +91,16 @@ const isGameState = (value: unknown): value is GameState => {
     (value.round9_interstitial_dismissed === undefined ||
       typeof value.round9_interstitial_dismissed === 'boolean') &&
     (value.stratagems === undefined ||
-      (Array.isArray(value.stratagems) && value.stratagems.every(isStratagemRecord)))
+      (Array.isArray(value.stratagems) && value.stratagems.every(isStratagemRecord))) &&
+    (value.experiment === undefined ||
+      (isRecord(value.experiment) &&
+        Object.keys(value.experiment).length === 2 &&
+        value.experiment.experiment_id === 'lineup-quality-v1' &&
+        (value.experiment.experiment_group === 'legacy' ||
+          value.experiment.experiment_group === 'optimized'))) &&
+    (value.telemetry_session_id === undefined ||
+      (typeof value.telemetry_session_id === 'string' &&
+        UUID_RE.test(value.telemetry_session_id)))
   );
 };
 

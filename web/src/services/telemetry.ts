@@ -116,10 +116,11 @@ export const createRoundTelemetryEvent = (
   };
 };
 
-export const beginTelemetrySession = (): void => {
+export const beginTelemetrySession = (sessionId?: string): string => {
   try {
-    startTelemetrySession();
+    return startTelemetrySession(sessionId);
   } catch {
+    return sessionId ?? '';
   }
 };
 

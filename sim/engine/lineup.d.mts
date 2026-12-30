@@ -6,6 +6,7 @@ export interface HeroSpec {
   skills?: string[];
   red?: number;
   grade?: number;
+  skillRed?: number[];
   alloc?: StatKey;
   spread?: number[];
   troop?: string;
@@ -161,6 +162,8 @@ export function buildLineup(
 ): Lineup;
 
 export function simulateSeries(lineup: Lineup, options?: RunOptions & { maxDraws?: number }): SeriesResult;
+
+export function skillNotes(lineup: Lineup): { none: string[]; generic: string[] };
 
 export function battleReport(lineup: Lineup, options?: RunOptions): BattleReport;
 

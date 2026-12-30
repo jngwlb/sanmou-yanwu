@@ -7,6 +7,8 @@ export const database = databaseRaw as unknown as Database;
 
 export const CATALOG_VERSION = catalogVersion;
 
+export const LINEUP_MODEL_VERSION = lineupModel.version;
+
 export const TRAINING_BATTLES = lineupModel.battles;
 
 export const POPULARITY = lineupModel.popularity;

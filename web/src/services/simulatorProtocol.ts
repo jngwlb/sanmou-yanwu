@@ -4,6 +4,8 @@ export interface SimHero {
   name: string;
   skills: string[];
   red: number;
+  skillRed?: [number, number];
+  grade?: number;
   spread: number[] | null;
 }
 
@@ -18,6 +20,11 @@ export interface HeroTotals {
   healing: number;
 }
 
+export interface SkillNotes {
+  none: string[];
+  generic: string[];
+}
+
 export interface PairResult {
   battles: number;
   wins: number;
@@ -26,6 +33,35 @@ export interface PairResult {
   rounds: number;
   mine: HeroTotals[];
   theirs: HeroTotals[];
+  notes: SkillNotes;
+}
+
+export interface FormationSearchResult {
+  mine: SimTeam;
+  originalWinRate: number;
+  bestWinRate: number;
+  tested: number;
+  refined: number;
+  notes: SkillNotes;
+}
+
+export interface MatchOpponent {
+  weight: number;
+  teams: SimTeam[];
+}
+
+export interface MatchCandidateResult {
+  index: number;
+  probability: number;
+  pairRates: number[];
+  opponents: { index: number; weight: number; probability: number }[];
+}
+
+export interface MatchResult {
+  candidates: MatchCandidateResult[];
+  observations: number;
+  seeds: number;
+  notes: SkillNotes;
 }
 
 export interface CommonTeamResult {
@@ -42,7 +78,15 @@ export interface BattleReportView {
 
 export interface SimulatorTasks {
   pair: { input: { mine: SimTeam; theirs: SimTeam }; output: PairResult };
-  all: { input: { mine: SimTeam; teams: SimTeam[][] }; output: { teams: CommonTeamResult[]; average: number } };
+  all: {
+    input: { mine: SimTeam; teams: SimTeam[][] };
+    output: { teams: CommonTeamResult[]; average: number; notes: SkillNotes };
+  };
+  formations: { input: { mine: SimTeam; theirs: SimTeam }; output: FormationSearchResult };
+  match: {
+    input: { candidates: SimTeam[][]; opponents: MatchOpponent[] };
+    output: MatchResult;
+  };
   report: { input: { mine: SimTeam; theirs: SimTeam; seed: number }; output: BattleReportView };
 }
 

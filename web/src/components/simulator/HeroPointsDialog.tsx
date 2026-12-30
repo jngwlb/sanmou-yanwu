@@ -23,7 +23,9 @@ import {
   spreadOf,
   stepStat,
   washPoints,
+  withGrade,
   withRed,
+  withSkillRed,
   type SetupHero,
 } from '../../services/simulatorSetup';
 
@@ -170,7 +172,7 @@ const HeroPointsDialog = ({ open, hero, onUpdate, onReplace, onClose }: HeroPoin
       <DialogContent>
         {hero && base ? (
           <Box sx={{ display: 'grid', gap: 1 }}>
-            <Box sx={{ display: 'flex', pl: `${BADGE_WIDTH + 8}px` }}>
+            <Box sx={{ display: 'grid', gap: 1, pl: `${BADGE_WIDTH + 8}px` }}>
               <Stepper
                 name="红度"
                 value={hero.red}
@@ -178,6 +180,28 @@ const HeroPointsDialog = ({ open, hero, onUpdate, onReplace, onClose }: HeroPoin
                 canRaise={hero.red < MAX_RED}
                 onStep={(delta) => onUpdate((current) => withRed(current, current.red + delta, usual))}
               />
+              <Stepper
+                name="自带品级"
+                value={hero.grade}
+                canLower={hero.grade > 0}
+                canRaise={hero.grade < MAX_RED}
+                onStep={(delta) => onUpdate((current) => withGrade(current, current.grade + delta))}
+              />
+              {([0, 1] as const).map((slot) => (
+                <Stepper
+                  key={slot}
+                  name={`战法${slot + 1}红度`}
+                  value={hero.skillRed[slot]}
+                  canLower={hero.skillRed[slot] > 0}
+                  canRaise={hero.skillRed[slot] < MAX_RED}
+                  onStep={(delta) => onUpdate((current) => withSkillRed(current, slot, current.skillRed[slot] + delta))}
+                />
+              ))}
+              {hero.redAssumed && (
+                <Typography variant="caption" color="text.secondary">
+                  支援武将红度是按 5 红假设带入的，调整后即按你的设置计算。
+                </Typography>
+              )}
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, pl: `${BADGE_WIDTH + 8}px` }}>
               <Button

@@ -1,4 +1,15 @@
-import type { RoundType } from './game';
+import type { ExperimentGroup, RoundType } from './game';
+
+export interface ExperimentAssignmentTelemetryEvent {
+  event_id: string;
+  session_id: string;
+  client_ts: string;
+  schema_version: 1;
+  experiment_id: string;
+  experiment_group: ExperimentGroup;
+  model_version: string;
+  catalog_version: string;
+}
 
 export interface RoundTelemetryEvent {
   event_id: string;
@@ -21,6 +32,31 @@ export interface RoundTelemetryEvent {
   chosen_index: number;
   preference_model_version: string | null;
   preference_probabilities: number[] | null;
+}
+
+export type MatchOutcomeStage = 6 | 8 | 10;
+export type TeamOutcome = 'win' | 'loss' | 'draw' | 'unknown';
+export type RecommendationAdoption = 'yes' | 'no' | 'unknown';
+
+export interface MatchOutcomeTelemetryEvent {
+  event_id: string;
+  session_id: string;
+  client_ts: string;
+  stage: MatchOutcomeStage;
+  schema_version: 1;
+  model_version: string;
+  catalog_version: string;
+  outcomes: [TeamOutcome, TeamOutcome, TeamOutcome];
+  pairings: [number, number, number];
+  adopted: RecommendationAdoption;
+}
+
+export interface MatchOutcomeTelemetryInput {
+  stage: MatchOutcomeStage;
+  modelVersion: string;
+  outcomes: [TeamOutcome, TeamOutcome, TeamOutcome];
+  pairings: [number, number, number];
+  adopted: RecommendationAdoption;
 }
 
 export interface RoundTelemetryInput {

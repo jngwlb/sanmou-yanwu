@@ -1,3 +1,4 @@
+import type { ExperimentGroup } from '../types/game';
 import type { LineupResponse, LineupTask, LineupTasks } from './lineupProtocol';
 
 export class LineupSuperseded extends Error {
@@ -44,7 +45,8 @@ const getWorker = (): Worker => {
 export function runLineup<Task extends LineupTask>(
   task: Task,
   input: LineupTasks[Task]['input'],
-  onProgress?: (progress: number) => void
+  onProgress?: (progress: number) => void,
+  variant: ExperimentGroup = 'optimized'
 ): Promise<LineupTasks[Task]['output']> {
   return new Promise((resolve, reject) => {
     if (typeof Worker === 'undefined') {
@@ -54,7 +56,7 @@ export function runLineup<Task extends LineupTask>(
     const id = ++nextId;
     pending.set(id, { resolve, reject, onProgress });
     try {
-      getWorker().postMessage({ id, task, input });
+      getWorker().postMessage({ id, task, input, variant });
     } catch (error) {
       pending.delete(id);
       reject(error as Error);

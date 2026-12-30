@@ -19,7 +19,10 @@ if (!lineup && (!['hero', 'skill'].includes(kind) || !Array.isArray(options) || 
   throw new Error('需要三组等长的候选卡。');
 }
 const weights = Buffer.from(YANWU_WEIGHTS, 'base64');
-const engine = new LineupEngine(new LineupScorer(YANWU_MODEL, weights.buffer.slice(weights.byteOffset, weights.byteOffset + weights.byteLength)));
+const engine = new LineupEngine(
+  new LineupScorer(YANWU_MODEL, weights.buffer.slice(weights.byteOffset, weights.byteOffset + weights.byteLength)),
+  YANWU_SIGNATURES
+);
 const allHeroes = !lineup && kind === 'hero' ? heroes.concat(options.flat()) : heroes;
 const allSkills = !lineup && kind === 'skill' ? skills.concat(options.flat()) : skills;
 if (!cards(allHeroes, 29) || !cards(allSkills, 41)) throw new Error('已有卡与候选中有重复。');

@@ -13,7 +13,7 @@ import CardList from '../common/CardList';
 import CardSearch from '../common/CardSearch';
 import { useGame } from '../../context/GameContext';
 import { validateGameInput } from '../../services/gameLogic';
-import { beginTelemetrySession } from '../../services/telemetry';
+import { startExperiment } from '../../services/experiment';
 import GameLoadingPanel from '../common/GameLoadingPanel';
 
 interface SetupFormProps {
@@ -73,8 +73,14 @@ const SetupForm = ({ onStartGame }: SetupFormProps = {}) => {
       return;
     }
 
-    beginTelemetrySession();
-    dispatch({ type: 'START_GAME', heroes, skills });
+    const { sessionId, assignment } = startExperiment();
+    dispatch({
+      type: 'START_GAME',
+      heroes,
+      skills,
+      experiment: assignment,
+      telemetrySessionId: sessionId,
+    });
     onStartGame?.();
   };
 

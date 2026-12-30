@@ -184,10 +184,16 @@ def split_games(games, seed, fraction=0.2, mode=None):
     if mode == "legacy":
         return split_series(games, seed, fraction)
     train, val, cutoff = [], [], None
+    unknown_time_games = 0
     if mode.startswith("time:"):
         cutoff = datetime.fromisoformat(mode[5:]).timestamp()
         for game in games:
-            if int(game.game_id) >= cutoff:
+            try:
+                game_time = int(game.game_id)
+            except (TypeError, ValueError):
+                unknown_time_games += 1
+                continue
+            if game_time >= cutoff:
                 val.append(replace(game, rosters=tuple(map(canonical, game.rosters))))
             else:
                 train.append(game)
@@ -208,14 +214,21 @@ def split_games(games, seed, fraction=0.2, mode=None):
     if not train or not val:
         raise ValueError("Unable to make a non-empty validation split")
     return train, val, {"split": mode, "train_games": len(train), "validation_games": len(val),
+                        "unknown_time_games": unknown_time_games,
                         "validation_players": len(players), "cutoff": cutoff, "players": players}
 
 
 def battle_time(raw):
     if "match" in raw and str(raw["match"]["gameId"]).isdigit():
         return int(raw["match"]["gameId"])
-    if raw.get("uploaded_at"):
-        return datetime.fromisoformat(raw["uploaded_at"].replace("Z", "+00:00")).timestamp()
+    for field in ("captured_at", "uploaded_at"):
+        value = raw.get(field)
+        if not value:
+            continue
+        try:
+            return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+        except (AttributeError, OSError, OverflowError, TypeError, ValueError):
+            continue
     return None
 
 
@@ -967,11 +980,11 @@ def add_cards(h, s, cards, kind, carried=False):
 
 def pick(heroes, skills, options, kind, scorer, rng, restarts=2, cache=None):
     cache = {} if cache is None else cache
-    _, _, (base_h, base_s) = search(heroes, skills, scorer, rng, restarts, cache)
+    _, _, (base_h, base_s) = search(heroes, skills, scorer, rng, restarts, cache, carried=True)
     results = []
     for option in options:
         value, lineup, _ = search([], [], scorer, rng, 0, cache,
-                                  [add_cards(base_h, base_s, option, kind)])
+                                  [add_cards(base_h, base_s, option, kind, True)], carried=True)
         results.append((value, lineup))
     return results
 
@@ -980,7 +993,7 @@ def deepen(results, heroes, skills, options, kind, scorer, rng, restarts, cache)
     better = []
     for option, found in zip(options, results):
         h, s = ([*heroes, *option], skills) if kind == "hero" else (heroes, [*skills, *option])
-        better.append(max(found, search(h, s, scorer, rng, restarts, cache)[:2],
+        better.append(max(found, search(h, s, scorer, rng, restarts, cache, carried=True)[:2],
                           key=lambda r: r[0]))
     return better
 
@@ -998,22 +1011,26 @@ def support_scores(scorer, pick, heroes, skills, candidates):
     return {c: float(np.mean([f[c] for f in found])) for c in candidates if c in known}
 
 
-def support(heroes, skills, kind, count, scorer, rng, restarts=6, cache=None, shortlist=10, deep=5,
+def support(heroes, skills, kind, count, scorer, rng, restarts=6, cache=None, shortlist=6, deep=5,
             candidates=None, pick=None):
     cache = {} if cache is None else cache
     pick = pick or ("hero" if kind == "hero" else "orange")
     own = set(heroes if kind == "hero" else skills)
-    base, _, (base_h, base_s) = search(heroes, skills, scorer, rng, restarts, cache)
+    base, _, (base_h, base_s) = search(heroes, skills, scorer, rng, restarts, cache, carried=True)
 
     def rank(options):
         rows = [[*search([], [], scorer, rng, 0, cache,
-                         [add_cards(base_h, base_s, option, kind)])[:2], option] for option in options]
+                         [add_cards(base_h, base_s, option, kind, True)], carried=True)[:2], option]
+                for option in options]
         return sorted(rows, key=lambda row: -row[0])
 
-    def refine(rows):
-        for row in rows[:deep]:
+    def refine(rows, always=None):
+        selected = rows[:deep]
+        if always is not None and all(row is not always for row in selected):
+            selected.append(always)
+        for row in selected:
             h, s = ([*heroes, *row[2]], skills) if kind == "hero" else (heroes, [*skills, *row[2]])
-            row[:2] = max(row[:2], search(h, s, scorer, rng, 2, cache)[:2], key=lambda r: r[0])
+            row[:2] = max(row[:2], search(h, s, scorer, rng, 2, cache, carried=True)[:2], key=lambda r: r[0])
         return [(tuple(option), value, lineup)
                 for value, lineup, option in sorted(rows, key=lambda row: -row[0])]
 
@@ -1027,11 +1044,17 @@ def support(heroes, skills, kind, count, scorer, rng, restarts=6, cache=None, sh
         fused = [index[card] for card in S.fuse([row[0][0] for row in rows], head)]
         if count == 1:
             return base, fused, []
-        return base, fused, refine(rank([[row[0][0] for row in fused[:2]]]))
-    if count == 1:
-        return base, refine(single), []
-    pairs = rank([list(pair) for pair in combinations([row[2][0] for row in single[:shortlist]], 2)])
-    return base, [(tuple(option), value, lineup) for value, lineup, option in single], refine(pairs)
+        order = fused
+    else:
+        order = [(tuple(option), value, lineup) for value, lineup, option in single]
+        if count == 1:
+            return base, refine(single), []
+    leaders = order[:shortlist]
+    pairs = rank([list(pair) for pair in combinations([row[0][0] for row in leaders], 2)])
+    original_cards = {row[0][0] for row in order[:2]}
+    original = next((row for row in pairs if set(row[2]) == original_cards), None)
+    refined = refine(pairs, original)
+    return base, order, refined
 
 
 def pick_cases(rosters, seed, teams_count):
@@ -1217,9 +1240,11 @@ def experiment(args, seed, battles, games, fraction=1.0, log=print):
     val_rosters = {roster_teams(r) for g in val_games for r in g.rosters}
     held = {t for r in val_rosters for t in r}
     cutoff = split.get("cutoff")
+    unknown_time_battles = 0
     if cutoff:
-        fit_battles = [b for b in battles if not (b[3][2] and b[3][2] >= cutoff)]
-        val_battles = [b for b in battles if b[3][2] and b[3][2] >= cutoff]
+        fit_battles = [b for b in battles if b[3][2] is not None and b[3][2] < cutoff]
+        val_battles = [b for b in battles if b[3][2] is not None and b[3][2] >= cutoff]
+        unknown_time_battles = sum(b[3][2] is None for b in battles)
     else:
         fit_battles = [b for b in battles if b[0] not in held and b[1] not in held]
         val_battles = [b for b in battles if b[0] in held and b[1] in held]
@@ -1231,7 +1256,9 @@ def experiment(args, seed, battles, games, fraction=1.0, log=print):
     counts = Counter(t for a, b, _, _ in fit_battles for t in (a, b))
     log(json.dumps({"seed": seed, "fraction": fraction, "fit_battles": len(fit_battles),
                     "fit_teams": len(counts), "val_rosters": len(val_rosters),
-                    "val_battles": len(val_battles)}))
+                    "val_battles": len(val_battles),
+                    "unknown_time_games": split["unknown_time_games"],
+                    "unknown_time_battles": unknown_time_battles}))
     rosters = []
     if args.group_weight > 0 and not args.load_models:
         rosters = sorted({tuple(sorted(roster_teams(r))) for g in train_games for r in g.rosters})
@@ -1266,7 +1293,9 @@ def experiment(args, seed, battles, games, fraction=1.0, log=print):
     neural = NeuralScorer(model, vocab, counts, judge, prior_weight=args.prior_weight)
     result = {"seed": seed, "fraction": fraction, **info,
               "fit_battles": len(fit_battles), "val_rosters": len(val_rosters),
-              "val_battles": len(val_battles)}
+              "val_battles": len(val_battles),
+              "unknown_time_games": split["unknown_time_games"],
+              "unknown_time_battles": unknown_time_battles}
     if val_battles:
         a, b = [x[0] for x in val_battles], [x[1] for x in val_battles]
         y = np.array([float(x[2] == 0) for x in val_battles])
@@ -1474,6 +1503,8 @@ def main():
     parser.add_argument("--yanwu-manifest", type=Path, default=Path("data/external/yanwu-release.json"))
     parser.add_argument("--yanwu-cache-dir", type=Path, default=Path(".cache/yanwu"))
     parser.add_argument("--output", type=Path, default=Path(".cache/lineup-net/results.json"))
+    parser.add_argument("--audit-time-split", action="store_true",
+                        help="只审计 --split 时间划分，不读取外部语料或训练模型")
     parser.add_argument("--seeds", type=int, nargs="+", default=[42])
     parser.add_argument("--fractions", type=float, nargs="+", default=[1.0])
     parser.add_argument("--validation-fraction", type=float, default=0.2)
@@ -1533,6 +1564,25 @@ def main():
         return recommend(args)
     if args.final and args.support_only:
         return attach_heads(args, log=lambda m: print(m, flush=True))
+    if args.audit_time_split:
+        games, corpus = load_games(args.battles)
+        battles = load_battles([args.battles, args.uploads])
+        _, _, split = split_games(games, args.seeds[0], args.validation_fraction, args.split)
+        cutoff = split.get("cutoff")
+        if cutoff is None:
+            raise SystemExit("--audit-time-split requires --split time:日期")
+        fit_battles = [b for b in battles if b[3][2] is not None and b[3][2] < cutoff]
+        val_battles = [b for b in battles if b[3][2] is not None and b[3][2] >= cutoff]
+        print(json.dumps({
+            **corpus,
+            "train_games": split["train_games"],
+            "validation_games": split["validation_games"],
+            "unknown_time_games": split["unknown_time_games"],
+            "fit_battles": len(fit_battles),
+            "val_battles": len(val_battles),
+            "unknown_time_battles": sum(b[3][2] is None for b in battles),
+        }, ensure_ascii=False))
+        return
     battles = load_battles([args.battles, args.uploads], load_external(args))
     games, corpus = load_games(args.battles)
     if args.final:

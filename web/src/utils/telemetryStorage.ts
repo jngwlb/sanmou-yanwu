@@ -74,8 +74,7 @@ export const removeTelemetryEvents = (eventIds: readonly string[]): void => {
   saveTelemetryQueue(loadTelemetryQueue().filter((event) => !removed.has(event.event_id)));
 };
 
-export const startTelemetrySession = (): string => {
-  const sessionId = crypto.randomUUID();
+export const startTelemetrySession = (sessionId: string = crypto.randomUUID()): string => {
   memorySessionId = sessionId;
   if (canUseSessionStorage()) {
     try {

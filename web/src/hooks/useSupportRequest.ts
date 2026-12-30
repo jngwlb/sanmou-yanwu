@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { LineupSuperseded, runLineup } from '../services/lineupClient';
 import type { SupportRanking } from '../services/lineupProtocol';
 import type { SupportPick } from '../services/lineupSearch';
+import type { ExperimentGroup } from '../types/game';
 
 export const SUPPORT_LIST_LENGTH = 10;
 
@@ -11,7 +12,11 @@ export interface SupportRequest {
   error: string | null;
 }
 
-export const useSupportRequest = (heroes: string[], skills: string[]) => {
+export const useSupportRequest = (
+  heroes: string[],
+  skills: string[],
+  variant: ExperimentGroup = 'optimized'
+) => {
   const requestRef = useRef(0);
   useEffect(
     () => () => {
@@ -33,7 +38,8 @@ export const useSupportRequest = (heroes: string[], skills: string[]) => {
     runLineup(
       'support',
       { heroes, skills, pick, count, candidates },
-      (progress) => current() && update({ progress, result: null, error: null })
+      (progress) => current() && update({ progress, result: null, error: null }),
+      variant
     ).then(
       (result) => {
         if (!current()) return;

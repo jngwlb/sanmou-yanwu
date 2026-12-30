@@ -18,6 +18,7 @@ import {
   type TeamLayout,
 } from '../services/teamLayout';
 import { storage } from '../utils/storage';
+import type { ExperimentGroup } from '../types/game';
 
 const autoLayouts = new Map<string, TeamLayout>();
 const NOT_EVALUATED: LayoutEvaluation = {
@@ -39,8 +40,12 @@ function initialState(heroes: string[], skills: string[], poolKey: string): Stat
   return { mode: stored.mode, poolKey: current ? poolKey : '', layout };
 }
 
-export function useTeamBuilder(heroes: string[], skills: string[]) {
-  const poolKey = layoutPoolKey(heroes, skills);
+export function useTeamBuilder(
+  heroes: string[],
+  skills: string[],
+  variant: ExperimentGroup = 'optimized'
+) {
+  const poolKey = `${variant}:${layoutPoolKey(heroes, skills)}`;
   const [state, setState] = useState<State>(() => initialState(heroes, skills, poolKey));
   const [allocating, setAllocating] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -71,10 +76,10 @@ export function useTeamBuilder(heroes: string[], skills: string[]) {
       setProgress(0);
       setError(null);
       (start
-        ? runLineup('fill', { ...layoutCards(start), heroes, skills })
+        ? runLineup('fill', { ...layoutCards(start), heroes, skills }, undefined, variant)
         : runLineup('lineup', { heroes, skills }, (done) => {
             if (requestId === requestRef.current) setProgress(done);
-          })
+          }, variant)
       ).then(
         ({ teams }) => {
           if (requestId !== requestRef.current) return;
@@ -88,7 +93,7 @@ export function useTeamBuilder(heroes: string[], skills: string[]) {
         }
       );
     },
-    [heroes, skills]
+    [heroes, skills, variant]
   );
 
   useEffect(() => {

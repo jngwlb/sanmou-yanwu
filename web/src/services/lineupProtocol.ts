@@ -1,3 +1,4 @@
+import type { ExperimentGroup } from '../types/game';
 import type { CardKind, LineupView, RankedCards, SupportPick } from './lineupSearch';
 
 export interface UnknownCards {
@@ -17,11 +18,19 @@ export interface PickResult {
   unknown: UnknownCards;
 }
 
+export interface FutureDraftResult {
+  scenarioCount: number;
+  rounds: number[];
+  options: { set_index: number; futureMean: number; delta: number }[];
+}
+
 export interface SupportRanking {
   base: number;
+  baseLineup: LineupView;
   recommended: string[];
   single: RankedCards[];
   pairs: RankedCards[];
+  original: RankedCards | null;
 }
 
 export interface LayoutCards {
@@ -39,6 +48,16 @@ export interface LineupTasks {
   fill: { input: Pool & LayoutCards; output: LineupView };
   evaluate: { input: LayoutCards; output: LayoutEvaluation };
   pick: { input: Pool & { options: string[][]; kind: CardKind }; output: PickResult };
+  future: {
+    input: Pool & {
+      options: string[][];
+      kind: CardKind;
+      currentScores: number[];
+      scenarios: Pool[];
+      rounds: number[];
+    };
+    output: FutureDraftResult;
+  };
   support: {
     input: Pool & { pick: SupportPick; count: number; candidates: string[] };
     output: SupportRanking;
@@ -48,7 +67,12 @@ export interface LineupTasks {
 export type LineupTask = keyof LineupTasks;
 
 export type LineupRequest = {
-  [Task in LineupTask]: { id: number; task: Task; input: LineupTasks[Task]['input'] };
+  [Task in LineupTask]: {
+    id: number;
+    task: Task;
+    input: LineupTasks[Task]['input'];
+    variant?: ExperimentGroup;
+  };
 }[LineupTask];
 
 export type LineupResponse =

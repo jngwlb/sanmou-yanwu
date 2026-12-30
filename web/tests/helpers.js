@@ -49,6 +49,19 @@ const fixtureSkills = Object.entries(database.skills)
 
 const anySkills = (n) => Object.keys(database.skills).slice(0, n);
 
+async function forceExperimentGroup(page, experimentGroup) {
+  await page.addInitScript((group) => {
+    const original = crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues = (array) => {
+      if (array instanceof Uint32Array && array.length === 1) {
+        array[0] = group === 'optimized' ? 1 : 0;
+        return array;
+      }
+      return original(array);
+    };
+  }, experimentGroup);
+}
+
 module.exports = {
   database,
   seedGame,
@@ -56,4 +69,5 @@ module.exports = {
   fixtureHeroes,
   fixtureSkills,
   anySkills,
+  forceExperimentGroup,
 };

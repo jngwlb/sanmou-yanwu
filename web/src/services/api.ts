@@ -72,7 +72,8 @@ export const api = {
         options: availableSets,
         kind: roundType,
       },
-      onProgress
+      onProgress,
+      gameState.experiment?.experiment_group ?? 'optimized'
     );
     const best = result.options[result.recommended].score;
     const telemetryData = getCachedTelemetryData();

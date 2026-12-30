@@ -66,4 +66,4 @@ export-common-teams:
 
 build-telemetry:
 	@test -n "$(EXPORT)" || { echo "Usage: make build-telemetry EXPORT=/path/to/round_telemetry.sql"; exit 2; }
-	$(PY) data/build_telemetry_data.py "$(EXPORT)" --state "$(TELEMETRY_STATE)"
+	$(PY) data/build_telemetry_data.py "$(EXPORT)" --state "$(TELEMETRY_STATE)" $(if $(MATCH_EXPORT),--matches-export "$(MATCH_EXPORT)")

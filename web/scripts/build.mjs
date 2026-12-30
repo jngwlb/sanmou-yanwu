@@ -31,6 +31,7 @@ try {
 
   const game = resolve(clientOutDir, 'game-data');
   const mcp = resolve(clientOutDir, 'mcp');
+  const database = JSON.parse(await readFile(resolve(game, 'database.json'), 'utf8'));
   await build({
     root: webRoot,
     configFile: false,
@@ -38,6 +39,9 @@ try {
     define: {
       YANWU_MODEL: await readFile(resolve(game, 'lineup_model.json'), 'utf8'),
       YANWU_WEIGHTS: JSON.stringify(await readFile(resolve(game, 'lineup_model.bin'), 'base64')),
+      YANWU_SIGNATURES: JSON.stringify(Object.fromEntries(
+        Object.entries(database.heroes).map(([name, hero]) => [name, hero.skill])
+      )),
     },
     build: {
       ssr: resolve(webRoot, 'scripts/score.mjs'),
@@ -48,7 +52,6 @@ try {
   });
   const digest = createHash('sha256').update(await readFile(resolve(mcp, 'score.mjs'))).digest('hex');
   const prompt = await readFile(resolve(webRoot, 'scripts/workbuddy.txt'), 'utf8');
-  const database = JSON.parse(await readFile(resolve(game, 'database.json'), 'utf8'));
   const tactics = [...candidateSkills(database)];
   const origin = process.env.CF_PAGES_BRANCH === 'master' ? 'https://sanmouyanwu.com' : process.env.CF_PAGES_URL;
   await writeFile(resolve(mcp, 'workbuddy.txt'), prompt

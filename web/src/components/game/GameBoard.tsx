@@ -11,6 +11,7 @@ import RoundInfo from "./RoundInfo";
 import CurrentTeam from "./CurrentTeam";
 import StratagemCard from "./StratagemCard";
 import AnalysisGrid from "./AnalysisGrid";
+import FutureDraftReview from "./FutureDraftReview";
 import TeamBuilder, { RosterDragSource, RosterDropZone, TeamBuilderDndProvider } from "./TeamBuilder";
 import RoundShareDialog from "./RoundShareDialog";
 import ResponsiveDisclosure from "../common/ResponsiveDisclosure";
@@ -198,7 +199,11 @@ const GameBoard = () => {
     ...(gameState?.support_skills ?? []),
     ...extraSupportSkills,
   ];
-  const teamBuilder = useTeamBuilder(poolHeroes, poolSkills);
+  const teamBuilder = useTeamBuilder(
+    poolHeroes,
+    poolSkills,
+    gameState?.experiment?.experiment_group ?? 'optimized'
+  );
 
   const cancelRecommendationRequest = useCallback((requestId: number) => {
     if (pendingRecommendationRequestRef.current?.id !== requestId) return;
@@ -804,6 +809,21 @@ const GameBoard = () => {
                 </Button>
               }
             />
+            {currentRecommendation && gameState.experiment?.experiment_group !== 'legacy' && (
+              <FutureDraftReview
+                key={`future-${roundNumber}`}
+                gameState={gameState}
+                options={[
+                  [...currentRoundInputs.set1],
+                  [...currentRoundInputs.set2],
+                  [...currentRoundInputs.set3],
+                ]}
+                analysis={currentRecommendation.analysis}
+                roundType={roundType}
+                availableHeroes={availableHeroes}
+                availableSkills={orangeRegularSkills}
+              />
+            )}
 
             <Box
               data-testid="round-confirm-bar"

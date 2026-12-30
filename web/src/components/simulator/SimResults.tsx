@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  Alert,
   Box,
   Button,
   ButtonBase,
@@ -17,7 +18,7 @@ import {
 import { uiColors } from '../../theme/theme';
 import { SimCard } from './SimTeamCard';
 import { RoundPortrait } from './BattleReportDialog';
-import type { HeroTotals, PairResult } from '../../services/simulatorProtocol';
+import type { HeroTotals, PairResult, SkillNotes } from '../../services/simulatorProtocol';
 
 const percent = (value: number) => `${Math.round(value * 100)}%`;
 const whole = (value: number) => Math.round(value).toLocaleString('en-US');
@@ -48,6 +49,21 @@ const BigFigure = ({ value, label }: { value: number; label: string }) => (
       {label}
     </Typography>
   </Box>
+);
+
+export const ModelNotes = ({ notes }: { notes: SkillNotes }) => (
+  <>
+    {notes.none.length > 0 && (
+      <Alert severity="warning" sx={{ mb: 1 }}>
+        未完整建模，模拟中不生效：{notes.none.join('、')}
+      </Alert>
+    )}
+    {notes.generic.length > 0 && (
+      <Alert severity="info" sx={{ mb: 1 }}>
+        仅按战法文字近似：{notes.generic.join('、')}
+      </Alert>
+    )}
+  </>
 );
 
 const groupCell = { pt: 1.25, pb: 0.5, borderBottom: 0, fontSize: 12, fontWeight: 700, color: 'text.secondary' };
@@ -84,6 +100,7 @@ export const PairResultView = ({
   onBack: () => void;
 }) => (
   <Box component="section" aria-label="模拟结果">
+    <ModelNotes notes={result.notes} />
     <SimCard label="胜率">
       <BigFigure value={result.winRate} label="我方胜率" />
       <Box sx={{ mt: 1.25, mb: 0.75 }}>
@@ -137,11 +154,13 @@ export interface TeamRow {
 export const AllResultView = ({
   rows,
   average,
+  notes,
   onPick,
   onBack,
 }: {
   rows: TeamRow[];
   average: number | null;
+  notes: SkillNotes;
   onPick: (index: number) => void;
   onBack: () => void;
 }) => {
@@ -151,6 +170,7 @@ export const AllResultView = ({
   const hidden = finished.length - SHOWN_TEAMS;
   return (
     <Box component="section" aria-label="模拟结果">
+      <ModelNotes notes={notes} />
       {average !== null && (
         <SimCard label="平均胜率">
           <BigFigure value={average} label="平均胜率" />
